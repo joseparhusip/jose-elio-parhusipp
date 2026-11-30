@@ -1,5 +1,6 @@
 <script setup>
 import { computed, defineAsyncComponent } from 'vue'
+import StudioBanner from '@/components/StudioBanner.vue'
 
 const props = defineProps({
   section: { type: String, required: true },
@@ -19,6 +20,7 @@ const current = computed(() => sections[props.section])
 <template>
   <main class="section-page">
     <component :is="current" />
+    <StudioBanner v-if="section === 'proyek'" />
   </main>
 </template>
 

@@ -11,6 +11,7 @@ const socials = [
   { name: 'GitHub', href: 'https://github.com/joseparhusip' },
   { name: 'LinkedIn', href: 'https://www.linkedin.com/in/joseparhusip/' },
   { name: 'Instagram', href: 'https://www.instagram.com/joseparhusip_/' },
+  { name: 'Forvex studio', href: 'https://forvex.joseparhusip.com' },
 ]
 
 function scrollToTop() {
