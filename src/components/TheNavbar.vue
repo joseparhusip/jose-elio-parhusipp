@@ -2,7 +2,6 @@
 import { ref, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import ThemeSwitch from '@/components/ThemeSwitch.vue'
 import LangSwitch from '@/components/LangSwitch.vue'
-import ChristmasToggle from '@/components/ChristmasToggle.vue'
 import { lang, t } from '@/composables/useLang'
 import { useTheme } from '@/composables/useTheme'
 import { navLinks, useSectionNav } from '@/composables/useSectionNav'
@@ -177,7 +176,6 @@ onUnmounted(() => {
       </ul>
 
       <div class="navbar__actions">
-        <ChristmasToggle />
         <LangSwitch />
         <ThemeSwitch />
         <a :href="contactLink.path" class="navbar__cta navbar__cta--desktop" @click="onLinkClick($event, contactLink)">
