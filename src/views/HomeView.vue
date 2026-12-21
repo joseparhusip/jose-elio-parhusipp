@@ -101,54 +101,13 @@ onUnmounted(() => {
 
 const CV_PATH = '/CV - Jose Elio Parhusip.pdf'
 const CV_FILENAME = 'CV - Jose Elio Parhusip.pdf'
-const downloadState = ref('idle')
-let resetTimeoutId = null
+const ResumeViewer = defineAsyncComponent(() => import('@/components/ResumeViewer.vue'))
+const resumeOpen = ref(false)
 
-const downloadLabel = computed(() => {
-  if (downloadState.value === 'loading') return t({ id: 'Menyiapkan berkas...', en: 'Preparing file…', ja: 'ファイルを準備中…' })
-  if (downloadState.value === 'done') return t({ id: 'Terunduh!', en: 'Downloaded!', ja: 'ダウンロード完了！' })
-  return t({ id: 'Unduh CV', en: 'Download CV', ja: '履歴書をダウンロード' })
-})
-
-async function handleDownloadCV(event) {
+function openResume(event) {
   event.preventDefault()
-
-  if (downloadState.value !== 'idle') return
-
-  downloadState.value = 'loading'
-
-  const minDelay = new Promise((resolve) => setTimeout(resolve, 850))
-
-  try {
-    const [response] = await Promise.all([fetch(CV_PATH), minDelay])
-    if (!response.ok) throw new Error('Gagal mengambil berkas')
-
-    const blob = await response.blob()
-    const blobUrl = URL.createObjectURL(blob)
-
-    const tempLink = document.createElement('a')
-    tempLink.href = blobUrl
-    tempLink.download = CV_FILENAME
-    document.body.appendChild(tempLink)
-    tempLink.click()
-    document.body.removeChild(tempLink)
-    URL.revokeObjectURL(blobUrl)
-
-    downloadState.value = 'done'
-  } catch {
-    window.open(CV_PATH, '_blank')
-    downloadState.value = 'idle'
-    return
-  }
-
-  resetTimeoutId = setTimeout(() => {
-    downloadState.value = 'idle'
-  }, 2400)
+  resumeOpen.value = true
 }
-
-onUnmounted(() => {
-  clearTimeout(resetTimeoutId)
-})
 
 function preventImageAction(event) {
   event.preventDefault()
@@ -271,26 +230,21 @@ onUnmounted(() => {
                     </svg>
                   </a>
                   <a
-                    href="/CV - Jose Elio Parhusip.pdf"
+                    :href="CV_PATH"
                     class="btn btn--ghost hero__btn hero__btn--download"
-                    :class="{ 'is-loading': downloadState === 'loading', 'is-done': downloadState === 'done' }"
-                    :aria-disabled="downloadState !== 'idle'"
-                    download="CV - Jose Elio Parhusip.pdf"
-                    @click="handleDownloadCV"
+                    aria-haspopup="dialog"
+                    @click="openResume"
                   >
                     <span class="hero__btn-fill" aria-hidden="true"></span>
 
                     <span class="hero__btn-icon" aria-hidden="true">
-                      <svg v-if="downloadState !== 'done'" viewBox="0 0 24 24" class="hero__btn-icon-svg hero__btn-icon-svg--arrow">
-                        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11m0 0-3.5-3.5M12 14.5 15.5 11" />
-                        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 18.5h14" />
-                      </svg>
-                      <svg v-else viewBox="0 0 24 24" class="hero__btn-icon-svg hero__btn-icon-svg--check">
-                        <path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5 10 17.5 19 7" />
+                      <svg viewBox="0 0 24 24" class="hero__btn-icon-svg">
+                        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M7 3h7l5 5v13H7z" />
+                        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3v5h5M10 13h6M10 17h4" />
                       </svg>
                     </span>
 
-                    <span class="hero__btn-label" aria-live="polite">{{ downloadLabel }}</span>
+                    <span class="hero__btn-label">{{ t({ id: 'Resume CV', en: 'Resume CV', ja: '履歴書 (CV)' }) }}</span>
                   </a>
                 </div>
 
@@ -380,6 +334,7 @@ onUnmounted(() => {
     <StudioBanner />
     <CertificatesSection />
     <ContactSection />
+    <ResumeViewer v-if="resumeOpen" :src="CV_PATH" :filename="CV_FILENAME" @close="resumeOpen = false" />
   </main>
 </template>
 
@@ -631,15 +586,6 @@ onUnmounted(() => {
   isolation: isolate;
 }
 
-.hero__btn--download.is-loading {
-  cursor: progress;
-  border-color: var(--color-primary);
-}
-
-.hero__btn--download.is-done {
-  border-color: var(--color-accent);
-}
-
 .hero__btn-fill {
   position: absolute;
   inset: 0;
@@ -647,15 +593,11 @@ onUnmounted(() => {
   background: var(--color-primary-soft);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.hero__btn--download.is-done .hero__btn-fill {
-  background: var(--color-accent-soft);
-}
-
-.hero__btn--download.is-loading .hero__btn-fill,
-.hero__btn--download.is-done .hero__btn-fill {
+.hero__btn--download:hover .hero__btn-fill,
+.hero__btn--download:focus-visible .hero__btn-fill {
   transform: scaleX(1);
 }
 
@@ -672,29 +614,9 @@ onUnmounted(() => {
   height: 100%;
 }
 
-.hero__btn--download.is-loading .hero__btn-icon-svg--arrow {
-  animation: hero-download-bounce 0.9s ease-in-out infinite;
-}
-
-.hero__btn-icon-svg--check {
-  color: var(--color-accent);
-  animation: hero-download-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
 .hero__btn-label {
   position: relative;
   z-index: 1;
-}
-
-@keyframes hero-download-bounce {
-  0%, 100% { transform: translateY(0); opacity: 1; }
-  50% { transform: translateY(3px); opacity: 0.55; }
-}
-
-@keyframes hero-download-pop {
-  0% { transform: scale(0.4); opacity: 0; }
-  70% { transform: scale(1.15); opacity: 1; }
-  100% { transform: scale(1); }
 }
 
 .hero__meta {

@@ -637,9 +637,9 @@ async function answerConversation(intent, body) {
   if (intent.type === 'cv') {
     await botSay(
       t({
-        id: 'CV Jose bisa kamu unduh lewat tombol <strong>"Unduh CV"</strong> di bagian paling atas halaman ini. Formatnya PDF.',
-        en: 'You can download Jose\'s CV with the <strong>"Download CV"</strong> button at the top of this page. It\'s a PDF.',
-        ja: 'Joseの履歴書は、このページ上部の<strong>「履歴書をダウンロード」</strong>ボタンからダウンロードできます。PDF形式です。',
+        id: 'Klik tombol <strong>"Resume CV"</strong> di bagian paling atas halaman ini. CV Jose akan terbuka di popup, bisa diperbesar dan diunduh sebagai PDF.',
+        en: 'Click the <strong>"Resume CV"</strong> button at the top of this page. Jose\'s CV opens in a popup where you can zoom in and download it as a PDF.',
+        ja: 'このページ上部の<strong>「履歴書 (CV)」</strong>ボタンをクリックしてください。Joseの履歴書がポップアップで開き、拡大やPDFのダウンロードができます。',
       }),
       500,
     )
