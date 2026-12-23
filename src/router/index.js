@@ -2,6 +2,7 @@ import { watch } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import { SITE_URL, pages } from './pages'
+import { projectPages } from './projectPages'
 import { lang } from '../composables/useLang'
 
 const routes = pages.map((page) =>
@@ -16,10 +17,19 @@ const routes = pages.map((page) =>
       },
 )
 
+const projectRoutes = projectPages.map((page) => ({
+  path: page.path,
+  name: page.name,
+  component: () => import('../views/ProjectDetailView.vue'),
+  props: { slug: page.slug },
+  meta: page,
+}))
+
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     ...routes,
+    ...projectRoutes,
     { path: '/about', redirect: '/tentang' },
     {
       path: '/:pathMatch(.*)*',

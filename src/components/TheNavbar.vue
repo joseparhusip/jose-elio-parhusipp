@@ -35,7 +35,7 @@ function updateActive() {
   isScrolled.value = window.scrollY > 12
 
   if (route.name !== 'home') {
-    activeHref.value = route.path
+    activeHref.value = route.path.startsWith('/proyek/') ? '/proyek' : route.path
     return
   }
 
