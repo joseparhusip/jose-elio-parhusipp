@@ -24,8 +24,20 @@ import savvyCreator from '@/components/img-proyek/img-bisnis-intelegence/img-sav
 import savvyCampaign from '@/components/img-proyek/img-bisnis-intelegence/img-savvy-campaign.webp'
 import savvyRisk from '@/components/img-proyek/img-bisnis-intelegence/img-savvy-risk.webp'
 import savvyAi from '@/components/img-proyek/img-bisnis-intelegence/img-savvy-ai.webp'
-import mobileJecThumb from '@/components/img-proyek/img-jec/IMG-JEC-1.jpeg'
-import dashboardJecThumb from '@/components/img-proyek/img-admin-jec/img-admin-jec-1.webp'
+import mobileJecThumb from '@/components/img-proyek/img-jec/jec-cover.webp'
+import jecMasuk from '@/components/img-proyek/img-jec/jec-01-masuk.webp'
+import jecBeranda from '@/components/img-proyek/img-jec/jec-02-beranda.webp'
+import jecBooking from '@/components/img-proyek/img-jec/jec-03-booking.webp'
+import jecApotek from '@/components/img-proyek/img-jec/jec-04-apotek.webp'
+import jecAsistenAi from '@/components/img-proyek/img-jec/jec-05-asisten-ai.webp'
+import dashboardJecThumb from '@/components/img-proyek/img-admin-jec/admin-jec-dashboard.webp'
+import adminJecPesanan from '@/components/img-proyek/img-admin-jec/admin-jec-pesanan.webp'
+import adminJecLasik from '@/components/img-proyek/img-admin-jec/admin-jec-lasik.webp'
+import adminJecDokter from '@/components/img-proyek/img-admin-jec/admin-jec-dokter.webp'
+import adminJecObat from '@/components/img-proyek/img-admin-jec/admin-jec-obat.webp'
+import adminJecMaps from '@/components/img-proyek/img-admin-jec/admin-jec-maps.webp'
+import adminJecUsers from '@/components/img-proyek/img-admin-jec/admin-jec-users.webp'
+import adminJecLogin from '@/components/img-proyek/img-admin-jec/admin-jec-login.webp'
 import securaKostThumb from '@/components/img-proyek/img-securakost/img-securakost-beranda.webp'
 import tokoKelontongThumb from '@/components/img-proyek/img-toko-kelontong/img-toko-beranda.webp'
 import tokoKelontongShotAdminDashboard from '@/components/img-proyek/img-toko-kelontong/img-toko-admin-dashboard.webp'
@@ -1322,6 +1334,14 @@ export const projects = [
       },
     ],
     thumb: mobileJecThumb,
+    shots: [
+      { src: mobileJecThumb, caption: { id: 'Aplikasi Mobile JEC: dari masuk sampai booking dan apotek', en: 'The Mobile JEC app: from sign-in to bookings and the pharmacy', ja: 'Mobile JECアプリ：ログインから予約・薬局まで' } },
+      { src: jecMasuk, caption: { id: 'Onboarding, masuk dengan email, wajah, atau Google, dan daftar dengan pindai KTP (OCR)', en: 'Onboarding, sign in with email, face, or Google, and sign up by scanning an ID card (OCR)', ja: 'オンボーディング、メール・顔・Googleでのログイン、KTPスキャン（OCR）での登録' } },
+      { src: jecBeranda, caption: { id: 'Beranda: layanan, promo, testimoni, event, dan video edukasi', en: 'Home: services, promos, testimonials, events, and education videos', ja: 'ホーム：サービス、プロモ、体験談、イベント、教育動画' } },
+      { src: jecBooking, caption: { id: 'Cari dokter, layanan LASIK, dan riwayat booking', en: 'Find a doctor, LASIK service, and booking history', ja: '医師検索、LASIK、予約履歴' } },
+      { src: jecApotek, caption: { id: 'Apotek, poin loyalitas harian, dan kotak masuk notifikasi', en: 'Pharmacy, daily loyalty points, and notification inbox', ja: '薬局、毎日のポイント、通知ボックス' } },
+      { src: jecAsistenAi, caption: { id: 'Asisten AI, tes mata mandiri, dan fasilitas JEC', en: 'AI assistant, self eye tests, and JEC facilities', ja: 'AIアシスタント、セルフ視力テスト、JEC施設' } },
+    ],
     techStack: [
       { name: 'Flutter', icon: flutterIcon },
       { name: 'Node.js', icon: nodeIcon },
@@ -1490,6 +1510,16 @@ export const projects = [
       },
     ],
     thumb: dashboardJecThumb,
+    shots: [
+      { src: dashboardJecThumb, caption: { id: 'Dashboard admin: ringkasan data dan antrean yang menunggu persetujuan', en: 'Admin dashboard: data summary and the approval queue', ja: '管理ダッシュボード：データ概要と承認待ちキュー' } },
+      { src: adminJecPesanan, caption: { id: 'Pesanan apotek dan status pembayaran', en: 'Pharmacy orders and payment status', ja: '薬局の注文と支払い状況' } },
+      { src: adminJecLasik, caption: { id: 'Booking LASIK dengan filter status dan ekspor Excel', en: 'LASIK bookings with status filters and Excel export', ja: 'ステータス絞り込みとExcel出力付きのLASIK予約' } },
+      { src: adminJecDokter, caption: { id: 'Kelola dokter, pendidikan, dan pengalaman', en: 'Manage doctors, education, and experience', ja: '医師・学歴・経歴の管理' } },
+      { src: adminJecObat, caption: { id: 'Kelola obat dan stok', en: 'Manage medicines and stock', ja: '薬と在庫の管理' } },
+      { src: adminJecMaps, caption: { id: 'Lokasi rumah sakit dan klinik di peta', en: 'Hospital and clinic locations on a map', ja: '地図上の病院・クリニックの所在地' } },
+      { src: adminJecUsers, caption: { id: 'Kelola pengguna aplikasi', en: 'Manage app users', ja: 'アプリユーザーの管理' } },
+      { src: adminJecLogin, caption: { id: 'Halaman masuk admin', en: 'Admin sign-in page', ja: '管理者ログイン画面' } },
+    ],
     techStack: [
       { name: 'React', icon: reactIcon },
       { name: 'Node.js', icon: nodeIcon },
