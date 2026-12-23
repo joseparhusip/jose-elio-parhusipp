@@ -247,7 +247,8 @@ function blockImage(event) {
 
 <style scoped>
 .project {
-  padding: clamp(6.5rem, 12vw, 8.5rem) 0 var(--section-y);
+  /* The navbar is sticky, so it already takes its own space. */
+  padding: clamp(1.25rem, 3vw, 2rem) 0 var(--section-y);
 }
 
 /* Header */
