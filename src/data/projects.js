@@ -87,6 +87,13 @@ import gmailIcon from '@/components/icons/icons-about/gmail.svg'
 import firebaseIcon from '@/components/icons/icons-stack/firebase.svg'
 import ocrIcon from '@/components/icons/icons-stack/ocr.svg'
 import tensorflowIcon from '@/components/icons/icons-stack/tensorflow.svg'
+import medcredixCover from '@/components/img-proyek/img-medcredix/img-medcredix-cover.webp'
+import simrsCover from '@/components/img-proyek/img-simrs/img-simrs-cover.webp'
+import webotomatisCover from '@/components/img-proyek/img-webotomatis/img-webotomatis-cover.webp'
+import kolCover from '@/components/img-proyek/img-bisnis-intelegence/img-bisnis-intelegence-cover.webp'
+import securaKostCover from '@/components/img-proyek/img-securakost/img-securakost-cover.webp'
+import tokoKelontongCover from '@/components/img-proyek/img-toko-kelontong/img-toko-kelontong-cover.webp'
+import kindleCoffeeCover from '@/components/img-proyek/img-kindle-coffee/img-kindle-coffee-cover.webp'
 import domoraCover from '@/components/img-proyek/img-domora/domora-cover.webp'
 import domoraMasuk from '@/components/img-proyek/img-domora/domora-01-masuk.webp'
 import domoraBelanja from '@/components/img-proyek/img-domora/domora-02-belanja.webp'
@@ -561,8 +568,9 @@ export const projects = [
         ],
       },
     ],
-    thumb: medcredixThumb,
+    thumb: medcredixCover,
     shots: [
+      { src: medcredixCover, caption: { id: 'Sekilas tampilan MedCredix', en: 'MedCredix at a glance', ja: 'MedCredixの画面一覧' } },
       { src: medcredixDashboard, caption: { id: 'Dashboard eksekutif & Hospital Health Score', en: 'Executive dashboard & Hospital Health Score', ja: 'エグゼクティブダッシュボードとHospital Health Score' } },
       { src: medcredixThumb, caption: 'Hospital Risk Radar' },
       { src: medcredixEarlyWarnings, caption: { id: 'Early warning berbasis ambang batas', en: 'Threshold-based early warnings', ja: 'しきい値ベースの早期警告' } },
@@ -794,8 +802,9 @@ export const projects = [
         ],
       },
     ],
-    thumb: simrsKunjungan,
+    thumb: simrsCover,
     shots: [
+      { src: simrsCover, caption: { id: 'Sekilas tampilan SIMRS Dashboard', en: 'SIMRS Dashboard at a glance', ja: 'SIMRS Dashboardの画面一覧' } },
       { src: simrsLogin, caption: { id: 'Halaman masuk', en: 'Sign-in page', ja: 'ログイン画面' } },
       { src: simrsKunjungan, caption: { id: 'Daftar kunjungan pasien dokter (DPJP)', en: 'Doctor (DPJP) patient visit list', ja: '担当医（DPJP）の受診一覧' } },
       { src: simrsDetailKunjungan, caption: { id: 'Detail kunjungan dan alur pelayanan', en: 'Visit detail and care flow', ja: '受診詳細と診療フロー' } },
@@ -982,8 +991,9 @@ export const projects = [
         ],
       },
     ],
-    thumb: webotomatisThumb,
+    thumb: webotomatisCover,
     shots: [
+      { src: webotomatisCover, caption: { id: 'Sekilas tampilan Webotomatis', en: 'Webotomatis at a glance', ja: 'Webotomatisの画面一覧' } },
       { src: webotomatisThumb, caption: { id: 'Daftar lowongan dengan filter & skor kecocokan', en: 'Listings with filters & match scores', ja: 'フィルターとマッチ度付きの求人一覧' } },
       { src: webotomatisDetail, caption: { id: 'Detail lowongan & skill yang cocok dengan CV', en: 'Listing detail & skills matching the CV', ja: '求人詳細とCVに合うスキル' } },
       { src: webotomatisLamaran, caption: { id: 'Papan status lamaran', en: 'Application status board', ja: '応募ステータスボード' } },
@@ -1104,8 +1114,9 @@ export const projects = [
         },
       },
     ],
-    thumb: kolThumb,
+    thumb: kolCover,
     shots: [
+      { src: kolCover, caption: { id: 'Sekilas tampilan Dashboard KOL', en: 'Dashboard KOL at a glance', ja: 'Dashboard KOLの画面一覧' } },
       { src: kolThumb, caption: { id: 'Command Center: ringkasan performa', en: 'Command Center: performance overview', ja: 'コマンドセンター：パフォーマンス概要' } },
       { src: savvyCreator, caption: { id: 'Creator Intelligence', en: 'Creator Intelligence', ja: 'クリエイター分析' } },
       { src: savvyCampaign, caption: { id: 'Campaign & Produk Intelligence', en: 'Campaign & Product Intelligence', ja: 'キャンペーン・商品分析' } },
@@ -1517,8 +1528,9 @@ export const projects = [
         '再利用可能なコンポーネントを用いて、メンバー構成をツリー形式で可視化するチーム紹介モジュールを構築。',
       ],
     },
-    thumb: securaKostThumb,
+    thumb: securaKostCover,
     shots: [
+      { src: securaKostCover, caption: { id: 'Sekilas tampilan Secura Kost', en: 'Secura Kost at a glance', ja: 'Secura Kostの画面一覧' } },
       { src: securaKostThumb, caption: { id: 'Landing page', en: 'Landing page', ja: 'ランディングページ' } },
       { src: securaKostShotCari, caption: { id: 'Cari kost dengan filter & smart matching', en: 'Kost search with filters & smart matching', ja: 'フィルターとスマートマッチングによる物件検索' } },
       { src: securaKostShotDetail, caption: { id: 'Detail kost dengan Virtual Tour 360°', en: 'Listing detail with a 360° Virtual Tour', ja: '360°バーチャルツアー付きの物件詳細' } },
@@ -1768,8 +1780,9 @@ export const projects = [
         ],
       },
     ],
-    thumb: tokoKelontongThumb,
+    thumb: tokoKelontongCover,
     shots: [
+      { src: tokoKelontongCover, caption: { id: 'Sekilas tampilan Toko Kelontong Online', en: 'Toko Kelontong Online at a glance', ja: 'Toko Kelontong Onlineの画面一覧' } },
       { src: tokoKelontongThumb, caption: { id: 'Toko untuk pembeli: promo, kategori, dan katalog', en: 'Customer storefront: promos, categories, and catalog', ja: '購入者向けストア：プロモ、カテゴリー、カタログ' } },
       { src: tokoKelontongShotAdminDashboard, caption: { id: 'Dashboard admin: pendapatan, stok menipis, produk terlaris', en: 'Admin dashboard: revenue, low stock, best sellers', ja: '管理ダッシュボード：売上、在庫不足、売れ筋' } },
       { src: tokoKelontongShotAdminProduk, caption: { id: 'Kelola produk & stok', en: 'Manage products & stock', ja: '商品・在庫管理' } },
@@ -1817,8 +1830,9 @@ export const projects = [
         'ブランドイメージを強化するため、ヒーローセクション、バリュープロポジション、お客様の声を盛り込んだHomeページとAboutページをランディングページとして制作。',
       ],
     },
-    thumb: kindleCoffeeThumb,
+    thumb: kindleCoffeeCover,
     shots: [
+      { src: kindleCoffeeCover, caption: { id: 'Sekilas tampilan Kindle Coffee', en: 'Kindle Coffee at a glance', ja: 'Kindle Coffeeの画面一覧' } },
       { src: kindleCoffeeThumb, caption: { id: 'Beranda', en: 'Home', ja: 'ホーム' } },
       { src: kindleCoffeeShotCaraPesan, caption: { id: 'Cara pesan & lokasi kedai', en: 'How to order & shop location', ja: '注文方法と店舗の場所' } },
       { src: kindleCoffeeShotMenu, caption: { id: 'Menu dengan filter kategori', en: 'Menu with category filters', ja: 'カテゴリーフィルター付きのメニュー' } },
