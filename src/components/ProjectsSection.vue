@@ -92,6 +92,21 @@ import gmailIcon from './icons/icons-about/gmail.svg'
 import firebaseIcon from './icons/icons-stack/firebase.svg'
 import ocrIcon from './icons/icons-stack/ocr.svg'
 import tensorflowIcon from './icons/icons-stack/tensorflow.svg'
+import domoraCover from './img-proyek/img-domora/domora-cover.webp'
+import domoraMasuk from './img-proyek/img-domora/domora-01-masuk.webp'
+import domoraBelanja from './img-proyek/img-domora/domora-02-belanja.webp'
+import domoraCheckout from './img-proyek/img-domora/domora-03-checkout.webp'
+import domoraMidtrans from './img-proyek/img-domora/domora-04-midtrans.webp'
+import domoraPesanan from './img-proyek/img-domora/domora-05-pesanan.webp'
+import domoraAdminCover from './img-proyek/img-domora/domora-admin-cover.webp'
+import domoraAdminDashboard from './img-proyek/img-domora/domora-admin-dashboard.webp'
+import domoraAdminPesanan from './img-proyek/img-domora/domora-admin-pesanan.webp'
+import domoraAdminProduk from './img-proyek/img-domora/domora-admin-produk.webp'
+import domoraAdminDiskon from './img-proyek/img-domora/domora-admin-diskon.webp'
+import domoraAdminVoucher from './img-proyek/img-domora/domora-admin-voucher.webp'
+import domoraAdminNotifikasi from './img-proyek/img-domora/domora-admin-notifikasi.webp'
+import domoraAdminAudit from './img-proyek/img-domora/domora-admin-audit.webp'
+import domoraAdminPengiriman from './img-proyek/img-domora/domora-admin-pengiriman.webp'
 import leafletIcon from './icons/icons-stack/leaflet.svg'
 import pdfIcon from './icons/icons-stack/pdf.svg'
 import mapsIcon from './icons/icons-stack/maps.svg'
@@ -127,6 +142,210 @@ import medcredixPortalApi from './img-proyek/img-medcredix/img-medcredix-portal-
 const moreProjectsHref = 'https://github.com/joseparhusip?tab=repositories'
 
 const projects = [
+  {
+    title: 'Domora',
+    category: { id: 'Full Stack · Mobile E-commerce', en: 'Full Stack · Mobile E-commerce', ja: 'フルスタック・モバイルEC' },
+    desc: {
+      id: [
+        'Domora adalah toko furnitur lengkap yang saya bangun sendiri dari tiga sisi: aplikasi Android Flutter untuk pembeli, REST API Go sebagai backend, dan panel admin web Vue untuk pengelola toko.',
+        'Pembeli bisa masuk dengan email dan password atau dengan wajah. Face sign-in memakai ML Kit dan model MobileFaceNet (TFLite) di HP, dengan uji liveness (menoleh kiri, kanan, atas, bawah) supaya foto atau wajah orang lain ditolak.',
+        'Katalog berisi 120 produk dengan foto asli, filter ruangan dan bahan, favorit, serta flash sale dengan harga coret, badge persen, dan hitung mundur yang kembali ke harga normal otomatis.',
+        'Checkout satu halaman: alamat dengan pilihan wilayah sampai kelurahan dan pin peta, voucher (untuk semua orang atau pengguna tertentu, semua produk atau produk tertentu) dengan batas waktu, ongkir langsung dari RajaOngkir untuk 12+ kurir lengkap dengan logonya, lalu pembayaran lewat Midtrans Snap (virtual account, e-wallet, QRIS).',
+        'Setelah pesan, status pesanan (menunggu bayar, diproses, dikirim, sampai) masuk sebagai push notification Firebase. Pembeli bisa membagikan atau mencetak invoice PDF dan memberi rating setelah barang sampai, satu ulasan per produk.',
+        'Panel admin mengelola dashboard penjualan, produk dan stok, pesanan sampai cetak label resi dengan nomor resi otomatis yang dicek tidak dobel, diskon dan voucher, metode pembayaran, ulasan, konten bantuan, kirim notifikasi ke semua atau pengguna tertentu, serta audit log untuk setiap aksi.',
+      ],
+      en: [
+        'Domora is a complete furniture store I built on my own, from three sides: a Flutter Android app for shoppers, a Go REST API as the backend, and a Vue web admin panel for the store team.',
+        'Shoppers sign in with email and password, or with their face. Face sign-in runs ML Kit and a MobileFaceNet (TFLite) model on the phone, with a liveness check (turn left, right, up, down) that turns away photos and other people\'s faces.',
+        'The catalog has 120 products with real photos, room and material filters, favorites, and flash sales with struck-through prices, percent badges, and a countdown that switches back to the normal price on its own.',
+        'Checkout fits on one page: addresses with a region picker down to the village and a map pin, vouchers (for everyone or chosen customers, all products or chosen ones) with deadlines, live RajaOngkir shipping rates for 12+ couriers with their logos, then payment through Midtrans Snap (virtual accounts, e-wallets, QRIS).',
+        'After an order, every status (awaiting payment, processing, shipped, delivered) arrives as a Firebase push notification. Shoppers can share or print a PDF invoice and rate their pieces once delivered, one review per product.',
+        'The admin panel covers a sales dashboard, products and stock, orders through to printed shipping labels with auto-generated waybills checked for duplicates, discounts and vouchers, payment methods, reviews, help content, notifications to everyone or chosen customers, and an audit log of every action.',
+      ],
+      ja: [
+        'Domoraは、購入者向けのFlutter Androidアプリ、バックエンドのGo REST API、店舗スタッフ向けのVue管理画面の3つを一人で開発した家具のオンラインストア。',
+        'メールとパスワード、または顔でログイン可能。顔認証はML KitとMobileFaceNet（TFLite）モデルを端末上で動かし、左右上下を向くライブネスチェックで写真や他人の顔を拒否。',
+        '実物写真付きの120商品、部屋・素材の絞り込み、お気に入り、取り消し線価格・割引率バッジ・カウントダウン付きで自動的に通常価格へ戻るタイムセール。',
+        '1ページで完結するチェックアウト：村レベルまでの地域選択と地図ピン付きの住所、期限付きクーポン（全員または特定ユーザー、全商品または特定商品）、ロゴ付きで12社以上の配送料をRajaOngkirからリアルタイム取得、Midtrans Snap（バーチャル口座、電子マネー、QRIS）で決済。',
+        '注文後のステータス（支払い待ち、処理中、発送済み、配達完了）はFirebaseのプッシュ通知で届く。PDF請求書の共有・印刷、配達後に商品ごとに1件のレビューが可能。',
+        '管理画面では売上ダッシュボード、商品・在庫、重複チェック付きの送り状番号自動発行と配送ラベル印刷までの注文処理、割引とクーポン、決済方法、レビュー、ヘルプコンテンツ、全員または特定ユーザーへの通知、全操作の監査ログを管理。',
+      ],
+    },
+    stack: [
+      {
+        group: { id: 'Aplikasi mobile', en: 'Mobile app', ja: 'モバイルアプリ' },
+        items: [
+          { name: 'Flutter', icon: flutterMarkIcon },
+          { name: 'Dart', icon: dartIcon },
+          { name: 'ML Kit + TFLite (MobileFaceNet)', icon: tensorflowIcon },
+          { name: 'Firebase Cloud Messaging', icon: firebaseIcon },
+          { name: 'OpenStreetMap (flutter_map)', icon: leafletIcon },
+          { name: 'PDF invoice', icon: pdfIcon },
+        ],
+      },
+      {
+        group: 'Backend',
+        items: [
+          { name: 'Go (net/http)', icon: goIcon },
+          { name: 'PostgreSQL (pgx)', icon: postgresIcon },
+          { name: 'Redis', icon: redisIcon },
+          { name: 'JWT', icon: jwtIcon },
+          { name: 'Docker', icon: dockerIcon },
+        ],
+      },
+      {
+        group: { id: 'Panel admin', en: 'Admin panel', ja: '管理画面' },
+        items: [
+          { name: 'Vue.js', icon: vueIcon },
+          { name: 'TypeScript', icon: typescriptIcon },
+          { name: 'Tailwind CSS', icon: tailwindIcon },
+          { name: 'shadcn-vue', icon: shadcnIcon },
+          { name: 'Vite', icon: viteIcon },
+        ],
+      },
+      {
+        group: { id: 'Integrasi', en: 'Integrations', ja: '連携' },
+        items: [
+          { name: 'Midtrans Snap', icon: midtransIcon },
+          { name: 'RajaOngkir', icon: mapsIcon },
+          { name: 'Git', icon: gitIcon },
+        ],
+      },
+    ],
+    flow: [
+      {
+        title: { id: 'Masuk dengan wajah', en: 'Face sign-in', ja: '顔認証ログイン' },
+        text: {
+          id: 'Deteksi wajah ML Kit, embedding MobileFaceNet di HP, dan tantangan liveness acak dari server supaya foto tidak bisa dipakai.',
+          en: 'ML Kit face detection, MobileFaceNet embeddings on the phone, and a random liveness challenge from the server so a photo can\'t get in.',
+          ja: 'ML Kitの顔検出、端末上のMobileFaceNet埋め込み、サーバーからのランダムなライブネス課題で写真によるなりすましを防止。',
+        },
+      },
+      {
+        title: { id: 'Katalog & promo', en: 'Catalog & promotions', ja: 'カタログとプロモ' },
+        text: {
+          id: 'Diskon per produk, kategori, atau semua produk dengan jadwal mulai dan selesai; harga sale dihitung di server dan hilang sendiri saat waktunya habis.',
+          en: 'Discounts per product, category, or store-wide with start and end times; sale prices are worked out on the server and disappear on their own when time runs out.',
+          ja: '商品・カテゴリー・全商品単位の開始・終了時刻付き割引。セール価格はサーバーで計算し、期限切れで自動的に解除。',
+        },
+      },
+      {
+        title: { id: 'Ongkir langsung', en: 'Live shipping rates', ja: 'リアルタイム送料' },
+        text: {
+          id: 'Tarif RajaOngkir per kecamatan dan berat paket, di-cache di PostgreSQL dengan pemantau kuota, dan tarif cadangan sendiri bila API tidak tersedia.',
+          en: 'RajaOngkir rates by district and parcel weight, cached in PostgreSQL with a quota meter, and Domora\'s own backup rates when the API is unavailable.',
+          ja: '地区と重量に応じたRajaOngkirの料金をPostgreSQLにキャッシュし、クォータを監視。API停止時は独自の予備料金を使用。',
+        },
+      },
+      {
+        title: { id: 'Pembayaran Midtrans', en: 'Midtrans payment', ja: 'Midtrans決済' },
+        text: {
+          id: 'Snap dibuka di dalam aplikasi; status bayar dikonfirmasi lewat notifikasi Midtrans bertanda tangan, dan pesanan yang tidak dibayar batal otomatis saat waktunya habis.',
+          en: 'Snap opens inside the app; payment is confirmed through Midtrans\' signed notifications, and unpaid orders cancel themselves when the timer runs out.',
+          ja: 'アプリ内でSnapを表示し、署名付きのMidtrans通知で支払いを確認。期限内に未払いの注文は自動キャンセル。',
+        },
+      },
+      {
+        title: { id: 'Notifikasi', en: 'Notifications', ja: '通知' },
+        text: {
+          id: 'Push notification Firebase untuk setiap perubahan status pesanan dan pembayaran, kotak masuk di aplikasi, dan pesan dari admin ke semua atau pengguna tertentu.',
+          en: 'Firebase push notifications for every order and payment change, an in-app inbox, and messages from the admin to everyone or chosen customers.',
+          ja: '注文・支払いの変更ごとのFirebaseプッシュ通知、アプリ内の受信箱、管理者から全員または特定ユーザーへのメッセージ。',
+        },
+      },
+      {
+        title: { id: 'Pengiriman dari admin', en: 'Fulfilment in the admin', ja: '管理画面での出荷' },
+        text: {
+          id: 'Cetak label 100×150 dengan barcode, nomor resi otomatis dengan check digit yang dicek tidak dobel di database, lalu tandai dikirim.',
+          en: 'Print 100×150 labels with a barcode, generate waybills with a check digit that are checked against the database for duplicates, then mark as shipped.',
+          ja: 'バーコード付きの100×150ラベルを印刷し、チェックディジット付きの送り状番号をDBで重複確認して発行、発送済みに更新。',
+        },
+      },
+      {
+        title: { id: 'Audit & pengujian', en: 'Audit & testing', ja: '監査とテスト' },
+        text: {
+          id: 'Setiap aksi pembeli dan admin tercatat di audit log; logika penting diuji dengan go test (termasuk tes database dalam transaksi) dan flutter test.',
+          en: 'Every shopper and admin action lands in the audit log; key logic is covered by go test (including database tests inside transactions) and flutter test.',
+          ja: '購入者と管理者のすべての操作を監査ログに記録。重要なロジックはgo test（トランザクション内のDBテストを含む）とflutter testで検証。',
+        },
+      },
+    ],
+    api: [
+      {
+        group: { id: 'Akun & wajah', en: 'Accounts & face', ja: 'アカウント・顔認証' },
+        routes: [
+          ['POST', '/api/v1/auth/{register, login, refresh, logout}'],
+          ['POST', '/api/v1/auth/face/{challenge, login}'],
+          ['GET · PUT · DELETE', '/api/v1/face'],
+          ['GET · PUT', '/api/v1/me'],
+        ],
+      },
+      {
+        group: { id: 'Belanja', en: 'Shopping', ja: 'ショッピング' },
+        routes: [
+          ['GET', '/api/v1/products'],
+          ['GET', '/api/v1/products/{id}/reviews'],
+          ['GET · PUT · DELETE', '/api/v1/cart'],
+          ['GET · PUT · DELETE', '/api/v1/favorites'],
+          ['GET · POST · PUT', '/api/v1/addresses'],
+        ],
+      },
+      {
+        group: { id: 'Checkout & pembayaran', en: 'Checkout & payment', ja: '購入・決済' },
+        routes: [
+          ['POST', '/api/v1/checkout/quote'],
+          ['GET', '/api/v1/checkout/{vouchers, payment-methods}'],
+          ['GET · POST', '/api/v1/orders'],
+          ['POST', '/api/v1/orders/{id}/{pay, check}'],
+          ['PUT', '/api/v1/orders/{id}/reviews/{productId}'],
+          ['POST', '/api/v1/payments/midtrans/notification'],
+        ],
+      },
+      {
+        group: { id: 'Notifikasi', en: 'Notifications', ja: '通知' },
+        routes: [
+          ['GET', '/api/v1/notifications'],
+          ['POST', '/api/v1/notifications/{id}/read'],
+          ['PUT · DELETE', '/api/v1/devices'],
+        ],
+      },
+      {
+        group: { id: 'Admin', en: 'Admin', ja: '管理' },
+        routes: [
+          ['GET', '/api/v1/admin/dashboard'],
+          ['GET · POST · PATCH · DELETE', '/api/v1/admin/{products, users, reviews}'],
+          ['GET · PATCH', '/api/v1/admin/orders'],
+          ['POST', '/api/v1/admin/orders/{id}/{ship, waybill/generate}'],
+          ['GET', '/api/v1/admin/orders/label.pdf'],
+          ['GET · POST · PATCH · DELETE', '/api/v1/admin/{discounts, vouchers}'],
+          ['GET · PUT', '/api/v1/admin/store'],
+          ['GET · POST · PATCH · DELETE', '/api/v1/admin/shipping/rates'],
+          ['GET · POST', '/api/v1/admin/notifications'],
+          ['GET', '/api/v1/admin/audit'],
+        ],
+      },
+    ],
+    thumb: domoraCover,
+    shots: [
+      { src: domoraCover, caption: { id: 'Aplikasi Domora: dari masuk sampai pesanan sampai', en: 'The Domora app: from sign-in to delivery', ja: 'Domoraアプリ：ログインから配達まで' } },
+      { src: domoraMasuk, caption: { id: 'Masuk dengan password atau wajah', en: 'Sign in with a password or your face', ja: 'パスワードまたは顔でログイン' } },
+      { src: domoraBelanja, caption: { id: 'Beranda, katalog, dan detail produk dengan flash sale', en: 'Home, catalog, and product detail with a flash sale', ja: 'ホーム、カタログ、タイムセール中の商品詳細' } },
+      { src: domoraCheckout, caption: { id: 'Keranjang, checkout, dan ongkir RajaOngkir', en: 'Cart, checkout, and RajaOngkir shipping rates', ja: 'カート、チェックアウト、RajaOngkirの送料' } },
+      { src: domoraMidtrans, caption: { id: 'Pilih metode bayar, bayar di Midtrans Snap, pesanan menunggu dengan timer', en: 'Pick a method, pay in Midtrans Snap, the order waits with a timer', ja: '決済方法を選び、Midtrans Snapで支払い、タイマー付きで注文待機' } },
+      { src: domoraPesanan, caption: { id: 'Notifikasi, invoice PDF, dan profil', en: 'Notifications, PDF invoice, and profile', ja: '通知、PDF請求書、プロフィール' } },
+      { src: domoraAdminCover, caption: { id: 'Panel admin Domora', en: 'The Domora admin panel', ja: 'Domora管理画面' } },
+      { src: domoraAdminDashboard, caption: { id: 'Dashboard penjualan', en: 'Sales dashboard', ja: '売上ダッシュボード' } },
+      { src: domoraAdminPesanan, caption: { id: 'Pesanan & pengiriman', en: 'Orders & fulfilment', ja: '注文と出荷' } },
+      { src: domoraAdminProduk, caption: { id: 'Kelola produk & stok', en: 'Manage products & stock', ja: '商品・在庫管理' } },
+      { src: domoraAdminDiskon, caption: { id: 'Diskon terjadwal dengan hitung mundur', en: 'Scheduled discounts with a countdown', ja: 'カウントダウン付きの予約割引' } },
+      { src: domoraAdminVoucher, caption: { id: 'Voucher untuk semua atau pengguna tertentu', en: 'Vouchers for everyone or chosen customers', ja: '全員または特定ユーザー向けのクーポン' } },
+      { src: domoraAdminNotifikasi, caption: { id: 'Kirim push notification', en: 'Send push notifications', ja: 'プッシュ通知の送信' } },
+      { src: domoraAdminAudit, caption: { id: 'Audit log setiap aksi', en: 'Audit log of every action', ja: '全操作の監査ログ' } },
+      { src: domoraAdminPengiriman, caption: { id: 'Pengaturan toko & ongkir', en: 'Store & shipping settings', ja: 'ストアと配送の設定' } },
+    ],
+    techStack: [{ name: 'Flutter' }, { name: 'Go' }, { name: 'Vue.js' }, { name: 'PostgreSQL' }, { name: 'Midtrans' }],
+    codeHref: 'https://github.com/joseparhusip',
+  },
   {
     title: 'MedCredix',
     category: { id: 'Backend · Kesehatan', en: 'Backend · Healthcare', ja: 'バックエンド · 医療' },
