@@ -95,41 +95,6 @@ function roundRect(ctx, x, y, w, h, r) {
   ctx.roundRect(x, y, w, h, r)
 }
 
-function drawGuilloche(ctx, color, x, y, w, h) {
-  ctx.save()
-  ctx.beginPath()
-  ctx.rect(x, y, w, h)
-  ctx.clip()
-  ctx.strokeStyle = color
-  ctx.globalAlpha = 0.55
-  ctx.lineWidth = 0.35
-  for (let k = 0; k < 14; k++) {
-    ctx.beginPath()
-    for (let px = x - 4; px <= x + w + 4; px += 1.5) {
-      const t = (px - x) / w
-      const py = y + h * 0.5 + Math.sin(t * Math.PI * 3 + k * 0.45) * h * 0.32 + Math.sin(t * Math.PI * 9 + k) * 2.4 + (k - 7) * 2.2
-      if (px === x - 4) ctx.moveTo(px, py)
-      else ctx.lineTo(px, py)
-    }
-    ctx.stroke()
-  }
-  ctx.restore()
-}
-
-function drawMicrotext(ctx, text, x, y, width, color, mono) {
-  ctx.save()
-  ctx.font = `500 2.6px ${mono}`
-  ctx.fillStyle = color
-  ctx.textAlign = 'left'
-  const unit = `${text} · `
-  const step = ctx.measureText(unit).width
-  ctx.beginPath()
-  ctx.rect(x, y - 3, width, 4)
-  ctx.clip()
-  for (let px = x; px < x + width; px += step) ctx.fillText(unit, px, y)
-  ctx.restore()
-}
-
 function drawBand(ctx, bandY, blue, label, mono) {
   const band = ctx.createLinearGradient(0, bandY, 0, CARD_H)
   band.addColorStop(0, blue)
@@ -404,48 +369,19 @@ function drawBack(canvas) {
   ctx.fillStyle = face
   ctx.fillRect(0, 0, CARD_W, CARD_H)
   ctx.textBaseline = 'alphabetic'
-  drawGuilloche(ctx, line, 0, 232, CARD_W, 92)
-
-  const chipX = CARD_W - pad - 26
-  const chipY = 250
-  const chip = ctx.createLinearGradient(chipX, chipY, chipX + 26, chipY + 20)
-  chip.addColorStop(0, '#E4E8ED')
-  chip.addColorStop(0.5, '#AEB6C1')
-  chip.addColorStop(1, '#D5DBE2')
-  ctx.fillStyle = chip
-  roundRect(ctx, chipX, chipY, 26, 20, 4)
-  ctx.fill()
-  ctx.strokeStyle = 'rgba(40, 46, 56, 0.45)'
-  ctx.lineWidth = 0.5
-  ctx.beginPath()
-  ctx.moveTo(chipX + 9, chipY)
-  ctx.lineTo(chipX + 9, chipY + 20)
-  ctx.moveTo(chipX + 17, chipY)
-  ctx.lineTo(chipX + 17, chipY + 20)
-  ctx.moveTo(chipX, chipY + 7)
-  ctx.lineTo(chipX + 9, chipY + 7)
-  ctx.moveTo(chipX, chipY + 13)
-  ctx.lineTo(chipX + 9, chipY + 13)
-  ctx.moveTo(chipX + 17, chipY + 7)
-  ctx.lineTo(chipX + 26, chipY + 7)
-  ctx.moveTo(chipX + 17, chipY + 13)
-  ctx.lineTo(chipX + 26, chipY + 13)
-  ctx.stroke()
-  roundRect(ctx, chipX + 9, chipY + 5, 8, 10, 2)
-  ctx.stroke()
 
   ctx.fillStyle = hole
   roundRect(ctx, CARD_W / 2 - 13, 8, 26, 6, 3)
   ctx.fill()
 
   ctx.textAlign = 'left'
-  ctx.font = `700 8.4px ${mono}`
+  ctx.font = `700 7.6px ${mono}`
   ctx.fillStyle = ink
-  ctx.fillText('DEVELOPER PASS', pad, 28)
+  ctx.fillText('DEVELOPER PASS', pad, 25)
   ctx.textAlign = 'right'
-  ctx.font = `600 5.8px ${mono}`
-  ctx.fillStyle = blue
-  ctx.fillText(`ID · ${new Date().getFullYear()}`, CARD_W - pad, 27)
+  ctx.font = `500 6px ${mono}`
+  ctx.fillStyle = muted
+  ctx.fillText(`ID · ${new Date().getFullYear()}`, CARD_W - pad, 25)
   ctx.textAlign = 'left'
 
   const fitted = (text, weight, max) => {
@@ -489,32 +425,30 @@ function drawBack(canvas) {
 
   ctx.font = `500 5.4px ${mono}`
   ctx.fillStyle = muted
-  ctx.fillText(t({ id: 'STACK UTAMA', en: 'CORE STACK', ja: '主なスキル' }), pad, 190)
-  ctx.font = `600 6.4px ${mono}`
-  let x = pad
-  let y = 196
-  for (const tech of ['Go', 'Vue.js', 'React', 'Flutter', 'PostgreSQL']) {
-    const w = ctx.measureText(tech.toUpperCase()).width + 10
-    if (x + w > CARD_W - pad) {
-      x = pad
-      y += 17
-    }
-    ctx.strokeStyle = line
-    ctx.lineWidth = 0.7
-    roundRect(ctx, x, y, w, 13, 3)
-    ctx.stroke()
-    ctx.fillStyle = ink
-    ctx.fillText(tech.toUpperCase(), x + 5, y + 9)
-    x += w + 4
+  ctx.fillText(t({ id: 'STACK UTAMA', en: 'CORE STACK', ja: '主なスキル' }), pad, 196)
+  const techs = 'Go · Vue · React · Flutter · PostgreSQL'
+  let fs = 6.6
+  ctx.font = `600 ${fs}px ${mono}`
+  while (ctx.measureText(techs).width > innerW && fs > 4.6) {
+    fs -= 0.2
+    ctx.font = `600 ${fs}px ${mono}`
   }
+  ctx.fillStyle = ink
+  ctx.fillText(techs, pad, 207)
 
-  ctx.font = `${ja ? '' : 'italic '}400 12.5px ${serif}`
+  ctx.strokeStyle = line
+  ctx.lineWidth = 0.6
+  ctx.beginPath()
+  ctx.moveTo(pad, 258)
+  ctx.lineTo(CARD_W - pad, 258)
+  ctx.stroke()
+
+  ctx.font = `${ja ? '' : 'italic '}400 11px ${serif}`
   ctx.fillStyle = blue
-  ctx.fillText(t({ id: 'Menemukan kartu ini?', en: 'Found this card?', ja: 'このカードを拾った方へ' }), pad, 280)
+  ctx.fillText(t({ id: 'Menemukan kartu ini?', en: 'Found this card?', ja: 'このカードを拾った方へ' }), pad, 278)
   ctx.font = `600 6.6px ${mono}`
   ctx.fillStyle = ink
-  ctx.fillText('JOSEPARHUSIP7@GMAIL.COM', pad, 294)
-  drawMicrotext(ctx, 'JOSEPARHUSIP.COM', pad, 316, innerW, muted, mono)
+  ctx.fillText('JOSEPARHUSIP7@GMAIL.COM', pad, 290)
 
   const bandY = 324
   drawBand(ctx, bandY, blue, t({ id: 'KETUK UNTUK MEMBALIK', en: 'TAP TO FLIP', ja: 'タップして裏返す' }), mono)
