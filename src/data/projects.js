@@ -393,7 +393,7 @@ export const projects = [
   {
     slug: 'medcredix',
     title: 'MedCredix',
-    category: { id: 'Backend · Kesehatan', en: 'Backend · Healthcare', ja: 'バックエンド · 医療' },
+    category: { id: 'Full Stack · Kesehatan', en: 'Full Stack · Healthcare', ja: 'フルスタック · 医療' },
     internal: true,
     desc: {
       id: [
