@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { t } from '@/composables/useLang'
 import { vReveal } from '@/directives/reveal'
-import { projects, projectBySlug, shotsOf, hostLabel } from '@/data/projects'
+import { projects, projectBySlug, shotsOf, hostLabel, techIcon } from '@/data/projects'
 
 const props = defineProps({
   slug: { type: String, required: true },
@@ -75,7 +75,19 @@ function blockImage(event) {
 
         <div class="project__bar">
           <ul v-if="project.techStack" class="project__chips" :aria-label="t({ id: 'Teknologi', en: 'Technologies', ja: '使用技術' })">
-            <li v-for="tech in project.techStack" :key="tech.name">{{ tech.name }}</li>
+            <li v-for="tech in project.techStack" :key="tech.name" class="project__chip">
+              <img
+                v-if="tech.icon || techIcon(tech.name)"
+                :src="tech.icon || techIcon(tech.name)"
+                alt=""
+                class="project__chip-icon"
+                width="16"
+                height="16"
+                loading="lazy"
+                draggable="false"
+              />
+              {{ tech.name }}
+            </li>
           </ul>
           <div class="project__links">
             <span v-if="project.internal" class="project__private mono-meta">
@@ -333,14 +345,24 @@ function blockImage(event) {
 }
 
 .project__chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.04em;
-  padding: 0.4rem 0.7rem;
+  padding: 0.35rem 0.7rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   background: var(--color-surface);
   color: var(--color-text);
+}
+
+.project__chip-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  flex: none;
 }
 
 .project__links {

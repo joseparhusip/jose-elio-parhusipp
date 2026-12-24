@@ -990,17 +990,38 @@ function buildScene() {
   shadowMesh.position.set(5, -8, -14)
   cardMesh.add(shadowMesh)
 
-  const metal = new MeshStandardMaterial({ color: 0xc9ced6, metalness: 0.55, roughness: 0.32 })
-  const hook = new Group()
-  const crimp = new Mesh(new BoxGeometry(STRAP_WIDTH + 3, 10, 4), metal)
-  crimp.position.y = 13
-  const stem = new Mesh(new CylinderGeometry(1.5, 1.5, 7, 12), metal)
-  stem.position.y = 4.5
-  const ring = new Mesh(new TorusGeometry(7, 1.3, 12, 32), metal)
-  ring.position.y = -7
-  ring.rotation.y = Math.PI / 2 - 0.55
-  hook.add(crimp, stem, ring)
-  cardGroup.add(hook)
+  const metal = new MeshStandardMaterial({ color: 0xc9ced6, metalness: 0.6, roughness: 0.3 })
+  if (isNotFound) {
+    const hook = new Group()
+    const crimp = new Mesh(new BoxGeometry(STRAP_WIDTH + 3, 10, 4), metal)
+    crimp.position.y = 13
+    const stem = new Mesh(new CylinderGeometry(1.5, 1.5, 7, 12), metal)
+    stem.position.y = 4.5
+    const ring = new Mesh(new TorusGeometry(7, 1.3, 12, 32), metal)
+    ring.position.y = -7
+    ring.rotation.y = Math.PI / 2 - 0.55
+    hook.add(crimp, stem, ring)
+    cardGroup.add(hook)
+  } else {
+    // A real clip that grips the card's top edge and belongs to the card, so it
+    // flips and swings together with it and the metal never cuts through a face.
+    const topY = CARD_H / 2
+    const lipZ = faceZ + 0.9
+    const clip = new Group()
+    const saddle = new Mesh(new BoxGeometry(20, 4.2, faceZ * 2 + 3), metal)
+    saddle.position.set(0, topY + 1, 0)
+    const lipGeo = new BoxGeometry(18, 12, 1.4)
+    const frontLip = new Mesh(lipGeo, metal)
+    frontLip.position.set(0, topY - 5, lipZ)
+    const backLip = new Mesh(lipGeo, metal)
+    backLip.position.set(0, topY - 5, -lipZ)
+    const loop = new Mesh(new TorusGeometry(6, 1.4, 16, 36), metal)
+    loop.position.set(0, topY + 11, 0)
+    const crimp = new Mesh(new BoxGeometry(STRAP_WIDTH + 3, 7, 5), metal)
+    crimp.position.set(0, topY + 18, 0)
+    clip.add(saddle, frontLip, backLip, loop, crimp)
+    cardMesh.add(clip)
+  }
 
   if (!isNotFound) {
     santaHat = buildSantaHat()

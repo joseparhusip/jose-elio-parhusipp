@@ -153,6 +153,37 @@ import medcredixCompliance from '@/components/img-proyek/img-medcredix/img-medcr
 import medcredixAudit from '@/components/img-proyek/img-medcredix/img-medcredix-audit.webp'
 import medcredixPortalApi from '@/components/img-proyek/img-medcredix/img-medcredix-portal-api.webp'
 
+// Logo for every tech-stack chip name, so the project header shows brand marks.
+const TECH_ICONS = {
+  Flutter: flutterMarkIcon,
+  Dart: dartIcon,
+  Go: goIcon,
+  'Go (Gin)': goIcon,
+  'Vue.js': vueIcon,
+  React: reactIcon,
+  'Next.js': nextIcon,
+  TypeScript: typescriptIcon,
+  'Tailwind CSS': tailwindIcon,
+  PostgreSQL: postgresIcon,
+  MySQL: mysqlMarkIcon,
+  Redis: redisIcon,
+  'Node.js': nodeMarkIcon,
+  Express: expressIcon,
+  Python: pythonIcon,
+  FastAPI: fastapiIcon,
+  Streamlit: streamlitIcon,
+  Excel: excelIcon,
+  Gemini: geminiIcon,
+  Midtrans: midtransIcon,
+  Docker: dockerIcon,
+  Swagger: swaggerIcon,
+  'Google Login': googleIcon,
+}
+
+export function techIcon(name) {
+  return TECH_ICONS[name] || null
+}
+
 export const projects = [
   {
     slug: 'domora',
