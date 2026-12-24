@@ -7,6 +7,7 @@ import { christmas } from '@/composables/useChristmas'
 import AboutSection from '@/components/AboutSection.vue'
 import ExperienceSection from '@/components/ExperienceSection.vue'
 import ProjectsSection from '@/components/ProjectsSection.vue'
+import { projects } from '@/data/projects'
 import CertificatesSection from '@/components/CertificatesSection.vue'
 import ContactSection from '@/components/ContactSection.vue'
 import StudioBanner from '@/components/StudioBanner.vue'
@@ -35,7 +36,7 @@ onUnmounted(() => {
 
 const stats = [
   { value: '4+', label: { id: 'Tahun belajar teknologi', en: 'Years learning tech', ja: 'テクノロジーを学んだ年数' } },
-  { value: '8', label: { id: 'Proyek dibangun', en: 'Projects built', ja: '開発したプロジェクト' } },
+  { value: String(projects.length), label: { id: 'Proyek dibangun', en: 'Projects built', ja: '開発したプロジェクト' } },
   { value: '5', label: { id: 'Peran kerja & organisasi', en: 'Work & organizational roles', ja: '職務・組織での役割' } },
 ]
 

@@ -33,17 +33,17 @@ const highlights = [
   {
     title: { id: 'full-stack & mobile', en: 'full-stack & mobile apps', ja: 'フルスタック・モバイルアプリ' },
     verb: { id: 'Membangun', en: 'Build', ja: '開発' },
-    keywords: ['Vue', 'React', 'Flutter', 'Node.js'],
+    desc: { id: 'Aplikasi web & mobile, dari tampilan sampai API.', en: 'Web & mobile apps, from UI to API.', ja: 'UIからAPIまで、ウェブ・モバイルアプリ。' },
   },
   {
     title: { id: 'analitis', en: 'analytically', ja: '分析的に' },
     verb: { id: 'Berpikir', en: 'Think', ja: '思考' },
-    keywords: ['ERD', 'UML', 'Flowchart'],
+    desc: { id: 'Merancang alur & data yang rapi dan terukur.', en: 'Designing clear, structured flows & data.', ja: '明快で構造化されたフローとデータを設計。' },
   },
   {
     title: { id: 'kolaboratif', en: 'collaboratively', ja: 'チームで協力して' },
     verb: { id: 'Bekerja', en: 'Work', ja: '協働' },
-    keywords: [{ id: 'Tim lintas peran', en: 'Cross-functional teams', ja: '職種横断のチーム' }, { id: 'Organisasi', en: 'Organizations', ja: '組織活動' }],
+    desc: { id: 'Dalam tim lintas peran pada proyek nyata.', en: 'In cross-functional teams on real projects.', ja: '実案件で職種横断のチームとともに。' },
   },
 ]
 
@@ -315,6 +315,14 @@ onUnmounted(() => lanyardObserver?.disconnect())
             </template>
           </h2>
 
+          <p class="about__bio" v-reveal>
+            {{ t({
+              id: 'Lulusan S1 Bisnis Digital ULBI dengan pengalaman kerja di bidang IT. Proyek saya mencakup aplikasi mobile, website, e-commerce, dashboard, dan analitik data.',
+              en: 'A Digital Business graduate from ULBI with work experience in IT. My projects span mobile apps, websites, e-commerce, dashboards, and data analytics.',
+              ja: 'IT分野での実務経験を持つ、ULBIのデジタルビジネス学士。モバイルアプリ、ウェブサイト、EC、ダッシュボード、データ分析などのプロジェクトを手がけています。',
+            }) }}
+          </p>
+
           <ol class="about__notes" v-reveal.stagger="{ delay: 200, step: 90 }">
             <li
               v-for="(item, index) in highlights"
@@ -326,9 +334,7 @@ onUnmounted(() => lanyardObserver?.disconnect())
             >
               <span class="about__note-num">{{ String(index + 1).padStart(2, '0') }}</span>
               <span class="about__note-title" :class="{ 'serif-accent': index === 1 }">{{ t(item.verb) }}</span>
-              <ul class="about__note-list">
-                <li v-for="keyword in item.keywords" :key="t(keyword)">{{ t(keyword) }}</li>
-              </ul>
+              <p class="about__note-desc">{{ t(item.desc) }}</p>
             </li>
           </ol>
         </div>
@@ -504,6 +510,10 @@ onUnmounted(() => lanyardObserver?.disconnect())
     order: 2;
   }
 
+  .about__bio {
+    order: 2;
+  }
+
   .about__lanyard {
     order: 3;
   }
@@ -556,6 +566,14 @@ onUnmounted(() => lanyardObserver?.disconnect())
 
 .about__manifesto {
   max-width: 22ch;
+}
+
+.about__bio {
+  max-width: 54ch;
+  margin: clamp(1.1rem, 2.4vw, 1.6rem) 0 0;
+  font-size: clamp(0.95rem, 1.6vw, 1.08rem);
+  line-height: 1.65;
+  color: var(--color-text-soft);
 }
 
 .about__key {
@@ -623,15 +641,11 @@ onUnmounted(() => lanyardObserver?.disconnect())
   transition: color 0.25s ease;
 }
 
-.about__note-list {
-  margin: 0.9rem 0 0;
-  padding: 0;
-  list-style: none;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  line-height: 2;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+.about__note-desc {
+  margin: 0.7rem 0 0;
+  max-width: 24ch;
+  font-size: 0.92rem;
+  line-height: 1.55;
   color: var(--color-text-soft);
 }
 
@@ -999,11 +1013,10 @@ onUnmounted(() => lanyardObserver?.disconnect())
     font-size: 1.25rem;
   }
 
-  .about__note-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 1rem;
-    margin-top: 0.35rem;
+  .about__note-desc {
+    grid-column: 2;
+    max-width: none;
+    margin-top: 0.3rem;
   }
 
   .about__tools {
