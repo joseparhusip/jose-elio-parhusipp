@@ -130,91 +130,13 @@ function drawMicrotext(ctx, text, x, y, width, color, mono) {
   ctx.restore()
 }
 
-function drawCropMarks(ctx, x, y, w, h, color) {
-  const len = 9
-  ctx.save()
-  ctx.strokeStyle = color
-  ctx.lineWidth = 1.2
-  ctx.lineCap = 'round'
-  const corners = [
-    [x, y, 1, 1],
-    [x + w, y, -1, 1],
-    [x, y + h, 1, -1],
-    [x + w, y + h, -1, -1],
-  ]
-  for (const [cx, cy, dx, dy] of corners) {
-    ctx.beginPath()
-    ctx.moveTo(cx + dx * len, cy)
-    ctx.lineTo(cx, cy)
-    ctx.lineTo(cx, cy + dy * len)
-    ctx.stroke()
-  }
-  ctx.restore()
-}
-
-function drawHoloSeal(ctx, cx, cy, r) {
-  ctx.save()
-  const ring = ctx.createConicGradient(0.6, cx, cy)
-  ring.addColorStop(0, '#DDE7F2')
-  ring.addColorStop(0.18, '#6CB6FF')
-  ring.addColorStop(0.36, '#E9F4FF')
-  ring.addColorStop(0.52, '#4FD1C5')
-  ring.addColorStop(0.7, '#B8C4D2')
-  ring.addColorStop(0.86, '#1F7FE0')
-  ring.addColorStop(1, '#DDE7F2')
-  ctx.shadowColor = 'rgba(0, 0, 0, 0.35)'
-  ctx.shadowBlur = 3
-  ctx.shadowOffsetY = 1
-  ctx.beginPath()
-  ctx.arc(cx, cy, r, 0, Math.PI * 2)
-  ctx.fillStyle = ring
-  ctx.fill()
-  ctx.shadowColor = 'transparent'
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)'
-  ctx.lineWidth = 0.4
-  for (let i = 0; i < 24; i++) {
-    const a = (i / 24) * Math.PI * 2
-    ctx.beginPath()
-    ctx.moveTo(cx + Math.cos(a) * r * 0.55, cy + Math.sin(a) * r * 0.55)
-    ctx.lineTo(cx + Math.cos(a) * r * 0.92, cy + Math.sin(a) * r * 0.92)
-    ctx.stroke()
-  }
-  ctx.beginPath()
-  ctx.arc(cx, cy, r * 0.5, 0, Math.PI * 2)
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.78)'
-  ctx.fill()
-  ctx.strokeStyle = '#0B3D75'
-  ctx.lineWidth = r * 0.12
-  ctx.lineCap = 'round'
-  ctx.lineJoin = 'round'
-  ctx.beginPath()
-  ctx.moveTo(cx - r * 0.22, cy + r * 0.02)
-  ctx.lineTo(cx - r * 0.05, cy + r * 0.18)
-  ctx.lineTo(cx + r * 0.24, cy - r * 0.16)
-  ctx.stroke()
-  ctx.restore()
-}
-
 function drawBand(ctx, bandY, blue, label, mono) {
-  const band = ctx.createLinearGradient(0, bandY, CARD_W, CARD_H)
+  const band = ctx.createLinearGradient(0, bandY, 0, CARD_H)
   band.addColorStop(0, blue)
   band.addColorStop(1, '#0B4E96')
   ctx.fillStyle = band
   ctx.fillRect(0, bandY, CARD_W, CARD_H - bandY)
-  ctx.save()
-  ctx.beginPath()
-  ctx.rect(0, bandY, CARD_W, CARD_H - bandY)
-  ctx.clip()
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.07)'
-  ctx.lineWidth = 3
-  for (let x = -40; x < CARD_W + 40; x += 9) {
-    ctx.beginPath()
-    ctx.moveTo(x, CARD_H)
-    ctx.lineTo(x + 26, bandY)
-    ctx.stroke()
-  }
-  ctx.restore()
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.35)'
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.3)'
   ctx.fillRect(0, bandY, CARD_W, 0.6)
   ctx.font = `600 6.4px ${mono}`
   ctx.fillStyle = '#FFFFFF'
@@ -239,31 +161,24 @@ function drawCard(canvas, image) {
   ctx.fillStyle = face
   ctx.fillRect(0, 0, CARD_W, CARD_H)
   ctx.textBaseline = 'alphabetic'
-  drawGuilloche(ctx, line, 0, 236, CARD_W, 88)
 
   ctx.fillStyle = hole
   roundRect(ctx, CARD_W / 2 - 13, 8, 26, 6, 3)
   ctx.fill()
 
   ctx.textAlign = 'left'
-  ctx.font = `700 8.4px ${mono}`
+  ctx.font = `700 7.6px ${mono}`
   ctx.fillStyle = ink
-  ctx.fillText('DEVELOPER PASS', pad, 24)
-  ctx.font = `500 5.2px ${mono}`
-  ctx.fillStyle = muted
-  ctx.fillText(`PORTFOLIO · ${new Date().getFullYear()}`, pad, 31.5)
+  ctx.fillText('DEVELOPER PASS', pad, 25)
   ctx.textAlign = 'right'
-  ctx.font = `700 6.6px ${mono}`
-  ctx.fillStyle = blue
-  ctx.fillText('Nº 0726', CARD_W - pad, 24)
-  ctx.font = `500 5.2px ${mono}`
+  ctx.font = `500 6px ${mono}`
   ctx.fillStyle = muted
-  ctx.fillText('ALL ACCESS', CARD_W - pad, 31.5)
+  ctx.fillText(String(new Date().getFullYear()), CARD_W - pad, 25)
 
-  const photoY = 38
+  const photoY = 36
   const photoH = 198
   ctx.save()
-  roundRect(ctx, pad, photoY, innerW, photoH, 5)
+  roundRect(ctx, pad, photoY, innerW, photoH, 6)
   ctx.clip()
   ctx.fillStyle = soft
   ctx.fillRect(pad, photoY, innerW, photoH)
@@ -278,29 +193,11 @@ function drawCard(canvas, image) {
     ctx.fillStyle = blue
     ctx.fillText('JP', CARD_W / 2, photoY + photoH / 2 + 21)
   }
-  const shade = ctx.createLinearGradient(0, photoY + photoH - 42, 0, photoY + photoH)
-  shade.addColorStop(0, 'rgba(8, 10, 14, 0)')
-  shade.addColorStop(1, 'rgba(8, 10, 14, 0.55)')
-  ctx.fillStyle = shade
-  ctx.fillRect(pad, photoY + photoH - 42, innerW, 42)
-  ctx.font = `600 5px ${mono}`
-  let tagX = pad + 8
-  for (const tag of ['WEB', 'MOBILE', 'DATA']) {
-    const w = ctx.measureText(tag).width + 8
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.16)'
-    roundRect(ctx, tagX, photoY + photoH - 17, w, 10, 5)
-    ctx.fill()
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)'
-    ctx.lineWidth = 0.5
-    ctx.stroke()
-    ctx.fillStyle = '#FFFFFF'
-    ctx.textAlign = 'left'
-    ctx.fillText(tag, tagX + 4, photoY + photoH - 10.2)
-    tagX += w + 3
-  }
   ctx.restore()
-  drawCropMarks(ctx, pad - 3, photoY - 3, innerW + 6, photoH + 6, blue)
-  drawHoloSeal(ctx, CARD_W - pad - 13, photoY + photoH - 6, 13)
+  ctx.strokeStyle = line
+  ctx.lineWidth = 0.6
+  roundRect(ctx, pad, photoY, innerW, photoH, 6)
+  ctx.stroke()
 
   ctx.textAlign = 'left'
   const first = 'Jose Elio '
@@ -316,51 +213,38 @@ function drawCard(canvas, image) {
   const firstWidth = widthOf(firstFont(size), first)
   ctx.font = firstFont(size)
   ctx.fillStyle = ink
-  ctx.fillText(first, pad, 262)
+  ctx.fillText(first, pad, 258)
   ctx.font = lastFont(size)
   ctx.fillStyle = blue
-  ctx.fillText(last, pad + firstWidth, 262)
+  ctx.fillText(last, pad + firstWidth, 258)
 
   ctx.fillStyle = blue
-  ctx.fillRect(pad, 270, 2, 8)
-  ctx.font = `600 6.4px ${mono}`
+  ctx.beginPath()
+  ctx.arc(pad + 1.6, 269.4, 1.6, 0, Math.PI * 2)
+  ctx.fill()
+  ctx.font = `600 6.2px ${mono}`
   ctx.fillStyle = ink
-  ctx.fillText('FULL STACK DEVELOPER', pad + 6, 276.6)
+  ctx.fillText('FULL STACK DEVELOPER', pad + 7, 272)
+
+  ctx.font = `500 5.4px ${mono}`
+  ctx.fillStyle = muted
+  ctx.fillText('WEB   ·   MOBILE   ·   DATA', pad, 288)
 
   ctx.strokeStyle = line
   ctx.lineWidth = 0.6
-  ctx.setLineDash([1.5, 1.5])
   ctx.beginPath()
-  ctx.moveTo(pad, 286)
-  ctx.lineTo(CARD_W - pad, 286)
+  ctx.moveTo(pad, 300)
+  ctx.lineTo(CARD_W - pad, 300)
   ctx.stroke()
-  ctx.setLineDash([])
-  const col2 = pad + innerW * 0.36
-  const col3 = pad + innerW * 0.8
-  ctx.font = `500 4.8px ${mono}`
+
+  ctx.font = `500 5.6px ${mono}`
   ctx.fillStyle = muted
-  ctx.fillText('BASE', pad, 297)
-  ctx.fillText('WEB', col2, 297)
-  ctx.fillText('SINCE', col3, 297)
-  ctx.font = `600 6.2px ${mono}`
-  ctx.fillStyle = ink
-  ctx.fillText('BEKASI, ID', pad, 307)
-  ctx.fillText('JOSEPARHUSIP.COM', col2, 307)
-  ctx.fillText('2023', col3, 307)
-  drawMicrotext(ctx, 'JOSE ELIO PARHUSIP', pad, 318, innerW, muted, mono)
+  ctx.fillText('BEKASI, ID', pad, 312)
+  ctx.textAlign = 'right'
+  ctx.fillText('JOSEPARHUSIP.COM', CARD_W - pad, 312)
 
   const bandY = 324
   drawBand(ctx, bandY, blue, '●  OPEN TO WORK', mono)
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.85)'
-  const code = 'JOSEPARHUSIP'
-  let x = CARD_W - pad
-  for (let i = code.length - 1; i >= 0 && x > CARD_W * 0.55; i--) {
-    const c = code.charCodeAt(i)
-    const bar = 0.6 + (c % 3) * 0.55
-    x -= bar
-    ctx.fillRect(x, bandY + 7, bar, 12)
-    x -= 0.8 + (c % 2) * 0.9
-  }
 }
 
 function drawNotFound(canvas) {
