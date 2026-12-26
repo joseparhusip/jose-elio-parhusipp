@@ -20,6 +20,13 @@ export const projectPages = [
     'Flutterの顔認証付きAndroidアプリ、Go REST API、Vue管理画面からなる家具ストア。Midtrans決済、RajaOngkir送料、プッシュ通知に対応。',
   ),
   project(
+    'stokalur',
+    'StokAlur',
+    'Sistem permintaan barang dan stok antar cabang dengan Laravel dan Filament: alur permintaan bertahap, lima peran dengan hak akses berbeda, mutasi stok otomatis, surat jalan PDF, dan dashboard KPI.',
+    'An inter-branch stock request system with Laravel and Filament: a staged request flow, five roles with distinct permissions, automatic stock mutations, PDF waybills, and a KPI dashboard.',
+    'LaravelとFilamentで構築した拠点間の在庫リクエストシステム。段階的な申請フロー、権限の異なる5つの役割、自動在庫変動、PDF送り状、KPIダッシュボード。',
+  ),
+  project(
     'medcredix',
     'MedCredix',
     'Backend platform kesiapan kredensial rumah sakit: skema PostgreSQL 33 tabel dan REST API Go (Gin) + GORM dengan dokumentasi Swagger.',

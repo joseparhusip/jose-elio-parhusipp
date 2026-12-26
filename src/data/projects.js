@@ -152,6 +152,20 @@ import medcredixDataTrust from '@/components/img-proyek/img-medcredix/img-medcre
 import medcredixCompliance from '@/components/img-proyek/img-medcredix/img-medcredix-compliance.webp'
 import medcredixAudit from '@/components/img-proyek/img-medcredix/img-medcredix-audit.webp'
 import medcredixPortalApi from '@/components/img-proyek/img-medcredix/img-medcredix-portal-api.webp'
+import phpIcon from '@/components/icons/icons-about/new-php-logo.svg'
+import stokalurDashboard from '@/components/img-proyek/img-stokalur/img-stokalur-dashboard.webp'
+import stokalurLogin from '@/components/img-proyek/img-stokalur/img-stokalur-login.webp'
+import stokalurPermintaan from '@/components/img-proyek/img-stokalur/img-stokalur-permintaan.webp'
+import stokalurLokasi from '@/components/img-proyek/img-stokalur/img-stokalur-lokasi.webp'
+import stokalurStok from '@/components/img-proyek/img-stokalur/img-stokalur-stok.webp'
+import stokalurLaporan from '@/components/img-proyek/img-stokalur/img-stokalur-laporan.webp'
+import stokalurHakAkses from '@/components/img-proyek/img-stokalur/img-stokalur-hak-akses.webp'
+import stokalurStafPermintaan from '@/components/img-proyek/img-stokalur/img-stokalur-staf-permintaan.webp'
+import stokalurSupervisorSetujui from '@/components/img-proyek/img-stokalur/img-stokalur-supervisor-setujui.webp'
+import stokalurGudangKirim from '@/components/img-proyek/img-stokalur/img-stokalur-gudang-kirim.webp'
+import stokalurLacak from '@/components/img-proyek/img-stokalur/img-stokalur-lacak.webp'
+import stokalurSaranIsiUlang from '@/components/img-proyek/img-stokalur/img-stokalur-saran-isi-ulang.webp'
+import stokalurAudit from '@/components/img-proyek/img-stokalur/img-stokalur-audit.webp'
 
 // Logo for every tech-stack chip name, so the project header shows brand marks.
 const TECH_ICONS = {
@@ -175,6 +189,8 @@ const TECH_ICONS = {
   Excel: excelIcon,
   Gemini: geminiIcon,
   Midtrans: midtransIcon,
+  PHP: phpIcon,
+  Leaflet: leafletIcon,
   Docker: dockerIcon,
   Swagger: swaggerIcon,
   'Google Login': googleIcon,
@@ -389,6 +405,131 @@ export const projects = [
     ],
     techStack: [{ name: 'Flutter' }, { name: 'Go' }, { name: 'Vue.js' }, { name: 'PostgreSQL' }, { name: 'Midtrans' }],
     codeHref: 'https://github.com/joseparhusip',
+  },
+  {
+    slug: 'stokalur',
+    title: 'StokAlur',
+    category: { id: 'Full Stack · Logistik', en: 'Full Stack · Logistics', ja: 'フルスタック・物流' },
+    desc: {
+      id: [
+        'StokAlur adalah sistem permintaan barang dan stok antar cabang yang saya bangun dengan Laravel dan Filament. Gudang pusat dan cabang dikelola dalam satu aplikasi: cabang mengajukan permintaan barang, supervisor menyetujui, gudang mengirim, lalu cabang mengonfirmasi penerimaan.',
+        'Setiap permintaan berjalan lewat status yang jelas: Draft, Diajukan, Disetujui, Dikirim, dan Diterima. Perubahan status memicu mutasi stok otomatis sehingga stok gudang dan cabang selalu sinkron, termasuk untuk pengiriman sebagian ketika stok belum cukup dikirim sekaligus.',
+        'Ada lima peran dengan tugas berbeda: Staf Cabang mengajukan permintaan, Supervisor menyetujui atau menolak, Gudang mengirim barang, Admin mengelola data cabang, dan Super Admin mengatur hak akses semua peran lewat matriks centang. Dilengkapi MFA dan delegasi supervisor agar persetujuan tetap jalan saat atasan berhalangan.',
+        'Operasional harian ditopang stok opname, saran restok otomatis dari ambang stok, surat jalan PDF dengan tanda tangan digital, label QR, peta lokasi gudang dan cabang, pesan antar divisi, notifikasi, serta audit log untuk setiap aksi.',
+        'Dashboard KPI menampilkan permintaan per status dan ringkasan stok, dan laporan bulanan bisa diekspor ke Excel. Studi kasusnya fiktif, dibuat untuk memperlihatkan alur kerja end to end dari pengajuan sampai barang diterima.',
+      ],
+      en: [
+        'StokAlur is an inter-branch stock request system I built with Laravel and Filament. A central warehouse and its branches live in one app: a branch files a request, a supervisor approves it, the warehouse ships, and the branch confirms receipt.',
+        'Every request moves through a clear status flow: Draft, Submitted, Approved, Shipped, and Received. Each status change triggers automatic stock mutations so warehouse and branch stock stay in sync, including partial shipments when there is not enough to send at once.',
+        'There are five roles with distinct jobs: Branch Staff file requests, Supervisors approve or reject, the Warehouse ships goods, Admins manage branch data, and the Super Admin sets every role\'s permissions from a checkbox matrix. Plus MFA and supervisor delegation so approvals keep flowing when a manager is away.',
+        'Day-to-day operations are backed by stock opname, automatic restock suggestions from stock thresholds, PDF waybills with digital signatures, QR labels, a location map of the warehouse and branches, inter-division messaging, notifications, and an audit log of every action.',
+        'A KPI dashboard shows requests per status and a stock summary, and monthly reports export to Excel. The case study is fictional, built to show the full workflow end to end, from request to goods received.',
+      ],
+      ja: [
+        'StokAlurはLaravelとFilamentで構築した拠点間の在庫リクエストシステム。中央倉庫と各拠点を一つのアプリで管理し、拠点が申請し、スーパーバイザーが承認し、倉庫が出荷し、拠点が受領を確認する。',
+        '各リクエストは下書き・申請・承認・出荷・受領という明確なステータスで進む。ステータス変更で在庫が自動更新され、倉庫と拠点の在庫が常に同期。一度に送れない場合の分割出荷にも対応。',
+        '5つの役割に明確な職務：拠点スタッフが申請、スーパーバイザーが承認・却下、倉庫が出荷、管理者が拠点データを管理、スーパー管理者がチェック式の権限マトリクスで全役割の権限を設定。MFAと、上長不在時も承認を止めないスーパーバイザー委任も備える。',
+        '日々の運用は棚卸し、在庫しきい値からの自動補充提案、電子署名付きPDF送り状、QRラベル、倉庫と拠点の位置マップ、部門間メッセージ、通知、全操作の監査ログで支える。',
+        'KPIダッシュボードはステータス別のリクエストと在庫サマリーを表示し、月次レポートはExcelに出力。ケーススタディは架空で、申請から受領までの一連の業務フローを示すために作成。',
+      ],
+    },
+    stack: [
+      {
+        group: 'Backend',
+        items: [
+          { name: 'PHP', icon: phpIcon },
+          { name: 'Laravel' },
+          { name: 'Filament' },
+          { name: 'Livewire' },
+          { name: 'PostgreSQL', icon: postgresIcon },
+        ],
+      },
+      {
+        group: { id: 'Antarmuka', en: 'Interface', ja: 'インターフェース' },
+        items: [
+          { name: 'Blade' },
+          { name: 'Tailwind CSS', icon: tailwindIcon },
+          { name: 'Leaflet', icon: leafletIcon },
+        ],
+      },
+      {
+        group: { id: 'Perkakas', en: 'Tooling', ja: 'ツール' },
+        items: [
+          { name: 'dompdf (PDF)', icon: pdfIcon },
+          { name: 'Pest' },
+          { name: 'Laravel Pint' },
+          { name: 'Git', icon: gitIcon },
+        ],
+      },
+    ],
+    flow: [
+      {
+        title: { id: 'Permintaan barang', en: 'Stock request', ja: '在庫リクエスト' },
+        text: {
+          id: 'Staf cabang membuat permintaan (Draft) lalu mengajukannya; stok dan ambang minimum ikut tampil supaya permintaan sesuai kebutuhan.',
+          en: 'Branch staff create a request (Draft) then submit it; stock and minimum thresholds show alongside so requests match real needs.',
+          ja: '拠点スタッフがリクエスト（下書き）を作成して申請。在庫と最小しきい値が併記され、必要に応じた申請ができる。',
+        },
+      },
+      {
+        title: { id: 'Persetujuan', en: 'Approval', ja: '承認' },
+        text: {
+          id: 'Supervisor menyetujui atau menolak dengan catatan; saat berhalangan, wewenang bisa didelegasikan sementara agar alur tidak berhenti.',
+          en: 'A supervisor approves or rejects with notes; when away, authority can be delegated for a time so the flow never stalls.',
+          ja: 'スーパーバイザーがメモ付きで承認・却下。不在時は権限を一時的に委任でき、フローが止まらない。',
+        },
+      },
+      {
+        title: { id: 'Pengiriman gudang', en: 'Warehouse shipping', ja: '倉庫出荷' },
+        text: {
+          id: 'Gudang menyiapkan dan mengirim barang, mendukung pengiriman sebagian, lalu mencetak surat jalan PDF dengan tanda tangan digital dan label QR.',
+          en: 'The warehouse prepares and ships goods, supports partial shipments, then prints a PDF waybill with a digital signature and QR labels.',
+          ja: '倉庫が商品を準備・出荷し、分割出荷に対応。電子署名付きPDF送り状とQRラベルを印刷。',
+        },
+      },
+      {
+        title: { id: 'Penerimaan cabang', en: 'Branch receipt', ja: '拠点受領' },
+        text: {
+          id: 'Cabang mengonfirmasi barang diterima; stok cabang bertambah dan stok gudang berkurang otomatis lewat mutasi yang tercatat.',
+          en: 'The branch confirms the goods arrived; branch stock goes up and warehouse stock down automatically through recorded mutations.',
+          ja: '拠点が受領を確認すると、記録付きの在庫変動で拠点在庫が増え倉庫在庫が減る。',
+        },
+      },
+      {
+        title: { id: 'Stok opname & restok', en: 'Stock opname & restock', ja: '棚卸しと補充' },
+        text: {
+          id: 'Hitung ulang stok fisik saat opname, dan sistem memberi saran restok otomatis begitu stok menyentuh ambang minimum.',
+          en: 'Recount physical stock during opname, and the system suggests restocks automatically once stock hits its minimum threshold.',
+          ja: '棚卸しで実在庫を再集計し、在庫が最小しきい値に達すると自動で補充を提案。',
+        },
+      },
+      {
+        title: { id: 'Audit & laporan', en: 'Audit & reports', ja: '監査とレポート' },
+        text: {
+          id: 'Setiap aksi tercatat di audit log; dashboard KPI meringkas permintaan per status, dan laporan bulanan bisa diekspor ke Excel.',
+          en: 'Every action lands in the audit log; a KPI dashboard sums up requests per status, and monthly reports export to Excel.',
+          ja: '全操作を監査ログに記録。KPIダッシュボードがステータス別リクエストを集計し、月次レポートをExcelに出力。',
+        },
+      },
+    ],
+    thumb: stokalurDashboard,
+    shots: [
+      { src: stokalurDashboard, caption: { id: 'Dashboard KPI: permintaan per status dan ringkasan stok', en: 'KPI dashboard: requests per status and a stock summary', ja: 'KPIダッシュボード：ステータス別リクエストと在庫サマリー' } },
+      { src: stokalurLogin, caption: { id: 'Halaman masuk dengan peta Indonesia dan alur status', en: 'Sign-in page with an Indonesia map and the status flow', ja: 'インドネシア地図とステータスフロー付きのログイン画面' } },
+      { src: stokalurHakAkses, caption: { id: 'Hak akses: tugas lima peran (Admin, Staf, Supervisor, Gudang) dalam satu matriks centang', en: 'Access control: the jobs of five roles (Admin, Staff, Supervisor, Warehouse) in one checkbox matrix', ja: 'アクセス権限：5つの役割の職務を1つのチェックマトリクスで管理' } },
+      { src: stokalurStafPermintaan, caption: { id: 'Staf Cabang: buat permintaan barang ke gudang', en: 'Branch Staff: create a stock request to the warehouse', ja: '拠点スタッフ：倉庫への在庫リクエストを作成' } },
+      { src: stokalurSupervisorSetujui, caption: { id: 'Supervisor: setujui atau tolak permintaan, lengkap dengan riwayat', en: 'Supervisor: approve or reject a request, with full history', ja: 'スーパーバイザー：履歴付きでリクエストを承認・却下' } },
+      { src: stokalurGudangKirim, caption: { id: 'Gudang: kirim barang yang sudah disetujui', en: 'Warehouse: ship an approved request', ja: '倉庫：承認済みリクエストを出荷' } },
+      { src: stokalurPermintaan, caption: { id: 'Daftar permintaan barang dengan badge status', en: 'Stock request list with status badges', ja: 'ステータスバッジ付きの在庫リクエスト一覧' } },
+      { src: stokalurLacak, caption: { id: 'Lacak status: posisi permintaan, siapa yang memproses, dan kapan', en: 'Track status: where a request is, who is processing it, and when', ja: 'ステータス追跡：リクエストの位置、処理担当、日時' } },
+      { src: stokalurLokasi, caption: { id: 'Peta lokasi gudang dan cabang', en: 'Location map of the warehouse and branches', ja: '倉庫と拠点の位置マップ' } },
+      { src: stokalurStok, caption: { id: 'Stok per cabang dengan badge level', en: 'Stock per branch with level badges', ja: 'レベルバッジ付きの拠点別在庫' } },
+      { src: stokalurSaranIsiUlang, caption: { id: 'Saran isi ulang otomatis dari rata-rata pemakaian 60 hari', en: 'Automatic restock suggestions from 60-day average usage', ja: '直近60日の平均使用量から自動補充提案' } },
+      { src: stokalurLaporan, caption: { id: 'Laporan bulanan yang bisa diekspor ke Excel', en: 'Monthly report, exportable to Excel', ja: 'Excelに出力できる月次レポート' } },
+      { src: stokalurAudit, caption: { id: 'Log audit setiap aksi dan percobaan masuk, lengkap dengan IP', en: 'Audit log of every action and sign-in attempt, with IP', ja: '全操作とログイン試行の監査ログ（IP付き）' } },
+    ],
+    techStack: [{ name: 'PHP' }, { name: 'Laravel' }, { name: 'Filament' }, { name: 'Livewire' }, { name: 'PostgreSQL' }],
+    codeHref: 'https://github.com/joseparhusip/stokalur',
   },
   {
     slug: 'medcredix',

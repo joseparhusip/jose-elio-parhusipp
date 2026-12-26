@@ -6,6 +6,7 @@ import tokoKelontongThumb from './img-proyek/img-toko-kelontong/img-toko-beranda
 import kindleCoffeeThumb from './img-proyek/img-kindle-coffee/img-kindle-beranda.webp'
 import medcredixThumb from './img-proyek/img-medcredix/img-medcredix-risk-radar.webp'
 import simrsThumb from './img-proyek/img-simrs/img-simrs-kunjungan.webp'
+import stokalurThumb from './img-proyek/img-stokalur/img-stokalur-dashboard.webp'
 
 export const PROFILE = {
   fullName: 'Jose Elio Parhusip, S.Bns.',
@@ -132,6 +133,14 @@ export const PROJECTS = [
     image: simrsThumb,
     tags: ['Next.js', 'React', 'TypeScript'],
     internal: true,
+  },
+  {
+    title: 'StokAlur',
+    summary:
+      'Sistem permintaan barang dan stok antar cabang <em>full stack</em> (Laravel, Filament, Livewire, PostgreSQL). Cabang mengajukan, supervisor menyetujui, gudang mengirim, cabang menerima, dengan mutasi stok otomatis, surat jalan PDF bertanda tangan, label QR, peta lokasi, dan dashboard KPI.',
+    image: stokalurThumb,
+    tags: ['PHP', 'Laravel', 'Filament', 'PostgreSQL'],
+    codeHref: 'https://github.com/joseparhusip/stokalur',
   },
   {
     title: 'Dashboard KOL',
