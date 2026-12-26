@@ -1147,7 +1147,8 @@ onUnmounted(() => {
     order: -1;
   }
 
-  .gallery__actions:has(.gallery__private) {
+  .gallery__actions:has(.gallery__private),
+  .gallery__actions:not(:has(.gallery__icon-link)) {
     grid-template-columns: minmax(0, 1fr);
   }
 
