@@ -153,6 +153,12 @@ import medcredixCompliance from '@/components/img-proyek/img-medcredix/img-medcr
 import medcredixAudit from '@/components/img-proyek/img-medcredix/img-medcredix-audit.webp'
 import medcredixPortalApi from '@/components/img-proyek/img-medcredix/img-medcredix-portal-api.webp'
 import phpIcon from '@/components/icons/icons-about/new-php-logo.svg'
+import laravelIcon from '@/components/icons/icons-stack/laravel.svg'
+import filamentIcon from '@/components/icons/icons-stack/filament.svg'
+import livewireIcon from '@/components/icons/icons-stack/livewire.svg'
+import bladeIcon from '@/components/icons/icons-stack/blade.svg'
+import pestIcon from '@/components/icons/icons-stack/pest.svg'
+import pintIcon from '@/components/icons/icons-stack/pint.svg'
 import stokalurDashboard from '@/components/img-proyek/img-stokalur/img-stokalur-dashboard.webp'
 import stokalurLogin from '@/components/img-proyek/img-stokalur/img-stokalur-login.webp'
 import stokalurPermintaan from '@/components/img-proyek/img-stokalur/img-stokalur-permintaan.webp'
@@ -190,6 +196,12 @@ const TECH_ICONS = {
   Gemini: geminiIcon,
   Midtrans: midtransIcon,
   PHP: phpIcon,
+  Laravel: laravelIcon,
+  Filament: filamentIcon,
+  Livewire: livewireIcon,
+  Blade: bladeIcon,
+  Pest: pestIcon,
+  'Laravel Pint': pintIcon,
   Leaflet: leafletIcon,
   Docker: dockerIcon,
   Swagger: swaggerIcon,
@@ -438,16 +450,16 @@ export const projects = [
         group: 'Backend',
         items: [
           { name: 'PHP', icon: phpIcon },
-          { name: 'Laravel' },
-          { name: 'Filament' },
-          { name: 'Livewire' },
+          { name: 'Laravel', icon: laravelIcon },
+          { name: 'Filament', icon: filamentIcon },
+          { name: 'Livewire', icon: livewireIcon },
           { name: 'PostgreSQL', icon: postgresIcon },
         ],
       },
       {
         group: { id: 'Antarmuka', en: 'Interface', ja: 'インターフェース' },
         items: [
-          { name: 'Blade' },
+          { name: 'Blade', icon: bladeIcon },
           { name: 'Tailwind CSS', icon: tailwindIcon },
           { name: 'Leaflet', icon: leafletIcon },
         ],
@@ -456,8 +468,8 @@ export const projects = [
         group: { id: 'Perkakas', en: 'Tooling', ja: 'ツール' },
         items: [
           { name: 'dompdf (PDF)', icon: pdfIcon },
-          { name: 'Pest' },
-          { name: 'Laravel Pint' },
+          { name: 'Pest', icon: pestIcon },
+          { name: 'Laravel Pint', icon: pintIcon },
           { name: 'Git', icon: gitIcon },
         ],
       },

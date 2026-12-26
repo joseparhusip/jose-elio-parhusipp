@@ -88,3 +88,19 @@
   color-scheme: light;
 }
 
+/* Pergantian tema: efek gelombang (circular reveal) lewat View Transitions API.
+   Matikan crossfade bawaan agar hanya lingkaran yang menyapu; tema baru di atas. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 0;
+}
+
+::view-transition-new(root) {
+  z-index: 1;
+}
+
