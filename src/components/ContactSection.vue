@@ -198,7 +198,7 @@ onBeforeUnmount(() => {
       <header class="section-head">
         <div class="section-head__meta">
           <span v-reveal class="section-label">
-            <span class="section-label__num">05</span> {{ t({ id: 'Kontak', en: 'Contact', ja: 'お問い合わせ' }) }}
+            <span class="section-label__num">06</span> {{ t({ id: 'Kontak', en: 'Contact', ja: 'お問い合わせ' }) }}
           </span>
         </div>
         <div class="section-head__main">

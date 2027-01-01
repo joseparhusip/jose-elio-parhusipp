@@ -162,7 +162,7 @@ function preventImageAction(event) {
       <header class="section-head">
         <div class="section-head__meta">
           <span v-reveal class="section-label">
-            <span class="section-label__num">04</span> {{ t({ id: 'Sertifikat', en: 'Certificates', ja: '資格・修了証' }) }}
+            <span class="section-label__num">05</span> {{ t({ id: 'Sertifikat', en: 'Certificates', ja: '資格・修了証' }) }}
           </span>
           <span v-reveal="80" class="section-head__note">
             {{ t({

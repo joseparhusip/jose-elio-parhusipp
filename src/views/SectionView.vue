@@ -11,6 +11,7 @@ const sections = {
   pengalaman: defineAsyncComponent(() => import('@/components/ExperienceSection.vue')),
   proyek: defineAsyncComponent(() => import('@/components/ProjectsSection.vue')),
   sertifikat: defineAsyncComponent(() => import('@/components/CertificatesSection.vue')),
+  kampus: defineAsyncComponent(() => import('@/components/CampusSection.vue')),
   kontak: defineAsyncComponent(() => import('@/components/ContactSection.vue')),
 }
 

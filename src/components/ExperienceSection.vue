@@ -196,7 +196,7 @@ const experiences = [
   },
   {
     period: { id: 'Oktober 2022 — Mei 2023', en: 'Oct 2022 – May 2023', ja: '2022年10月〜2023年5月' },
-    role: 'Deputy Human Capital and Governance',
+    role: 'Vice Human Capital and Governance',
     company: {
       id: 'Himpunan Mahasiswa Bisnis Digital (HIMABIG)',
       en: 'Digital Business Student Association (HIMABIG)',
@@ -353,7 +353,7 @@ const logoStyle = (item) =>
       <header class="section-head">
         <div class="section-head__meta">
           <span v-reveal class="section-label">
-            <span class="section-label__num">02</span> {{ t({ id: 'Pengalaman', en: 'Experience', ja: '経歴' }) }}
+            <span class="section-label__num">03</span> {{ t({ id: 'Pengalaman', en: 'Experience', ja: '経歴' }) }}
           </span>
 
           <dl v-reveal.stagger="{ delay: 200, step: 90 }" class="experience__summary">

@@ -9,6 +9,7 @@ import ExperienceSection from '@/components/ExperienceSection.vue'
 import ProjectsSection from '@/components/ProjectsSection.vue'
 import { projects } from '@/data/projects'
 import CertificatesSection from '@/components/CertificatesSection.vue'
+import CampusSection from '@/components/CampusSection.vue'
 import ContactSection from '@/components/ContactSection.vue'
 import StudioBanner from '@/components/StudioBanner.vue'
 import linkedinIcon from '@/components/icons/icons-about/linkedin-svgrepo-com.svg'
@@ -330,6 +331,7 @@ onUnmounted(() => {
     </section>
 
     <AboutSection />
+    <CampusSection />
     <ExperienceSection />
     <ProjectsSection />
     <StudioBanner />

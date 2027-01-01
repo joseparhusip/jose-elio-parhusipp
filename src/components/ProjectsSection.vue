@@ -215,7 +215,7 @@ onUnmounted(() => {
       <header class="section-head">
         <div class="section-head__meta">
           <span v-reveal class="section-label">
-            <span class="section-label__num">03</span> {{ t({ id: 'Proyek', en: 'Projects', ja: 'プロジェクト' }) }}
+            <span class="section-label__num">04</span> {{ t({ id: 'Proyek', en: 'Projects', ja: 'プロジェクト' }) }}
           </span>
           <span v-reveal="80" class="section-head__note">
             {{ t({
@@ -635,8 +635,9 @@ onUnmounted(() => {
     linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask:
-    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
+  mask-composite: exclude;
   animation: gallery-rgb 6s linear infinite;
   pointer-events: none;
 }

@@ -44,6 +44,27 @@ export const pages = [
     },
   },
   {
+    path: '/kampus',
+    name: 'kampus',
+    sectionId: 'kampus',
+    label: 'Kampus',
+    title: 'Kampus — Jose Elio Parhusip',
+    description:
+      'Kegiatan kampus Jose Elio Parhusip: lomba P2MW, Himpunan Mahasiswa Bisnis Digital (HIMABIG), dan UKM PMK ULBI sebagai tim musik ibadah.',
+    en: {
+      label: 'Campus',
+      title: 'Campus — Jose Elio Parhusip',
+      description:
+        'Jose Elio Parhusip\'s campus life: the P2MW competition, the Digital Business Student Association (HIMABIG), and the PMK ULBI worship music team.',
+    },
+    ja: {
+      label: 'キャンパス',
+      title: 'キャンパス — Jose Elio Parhusip',
+      description:
+        'Jose Elio Parhusipの学外・学内活動です。P2MWコンペ、デジタルビジネス学科学生会（HIMABIG）、ULBIのPMK賛美チームでの活動を紹介します。',
+    },
+  },
+  {
     path: '/pengalaman',
     name: 'pengalaman',
     sectionId: 'pengalaman',
