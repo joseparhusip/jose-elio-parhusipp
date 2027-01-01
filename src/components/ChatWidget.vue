@@ -130,7 +130,10 @@ onMounted(() => {
   window.addEventListener('scroll', onPageScroll, { passive: true })
 })
 
-onBeforeUnmount(() => window.removeEventListener('scroll', onPageScroll))
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onPageScroll)
+  clearIdleTimer()
+})
 
 function scrollToBottom() {
   messagesEnd.value?.scrollIntoView({ behavior: 'smooth', block: 'end' })
@@ -1527,14 +1530,66 @@ function resetConversation() {
 
 const isBusy = ref(false)
 
+// Soft, non-pushy nudge: after ~10s of no new message in free chat, gently offer (once or
+// twice per session) to pass a message to Jose. Never forces the email; the user can ignore it.
+let idleTimer = null
+let idleNudges = 0
+const IDLE_MS = 10000
+const MAX_IDLE_NUDGES = 2
+
+function clearIdleTimer() {
+  if (idleTimer) {
+    clearTimeout(idleTimer)
+    idleTimer = null
+  }
+}
+
+function scheduleIdleNudge() {
+  clearIdleTimer()
+  if (step.value !== 'chat') return
+  if (idleNudges >= MAX_IDLE_NUDGES) return
+  idleTimer = setTimeout(runIdleNudge, IDLE_MS)
+}
+
+async function runIdleNudge() {
+  idleTimer = null
+  if (isBusy.value || step.value !== 'chat' || pendingOffer.value || !chatStore.isOpen) return
+  idleNudges += 1
+  isBusy.value = true
+  try {
+    await botSay(
+      pick('idleOffer', {
+        id: [
+          'Oh iya, kalau kamu mau, aku bisa bantu teruskan pesan atau pertanyaan kamu langsung ke Jose. Mau? Atau lanjut tanya-tanya soal dia juga santai kok.',
+          'Btw, aku di sini kalau ada yang mau ditanyain lagi soal Jose. Atau, kalau mau, aku bisa sampein pesanmu ke Jose, tinggal bilang aja ya.',
+        ],
+        en: [
+          "By the way, if you'd like, I can pass your message or question straight to Jose. Want me to? Or we can keep chatting about him, no pressure.",
+          "I'm still here if you have more questions about Jose. Or, if you'd like, I can forward a message to him, just say the word.",
+        ],
+        ja: [
+          'そういえば、ご希望であれば、メッセージやご質問をJoseに直接お届けできます。いかがですか？もちろん、このままJoseについてお話を続けても大丈夫です。',
+          'Joseについて他にご質問があれば、いつでもどうぞ。ご希望なら、メッセージをJoseにお届けすることもできます。お気軽にお申し付けください。',
+        ],
+      }),
+      400,
+    )
+    pendingOffer.value = { type: 'contact' }
+  } finally {
+    isBusy.value = false
+  }
+}
+
 async function handleSend() {
   const text = inputValue.value.trim()
   if (!text || isBusy.value || step.value === 'submitting') return
+  clearIdleTimer()
   isBusy.value = true
   try {
     await processMessage(text)
   } finally {
     isBusy.value = false
+    scheduleIdleNudge()
     nextTick(() => chatInputEl.value?.focus())
   }
 }
@@ -1627,6 +1682,28 @@ async function processMessage(text) {
       if (greeted) await botSay(greetBack(text), 400)
       const suppressPrompt = await answerConversation(convo, body)
       if (!suppressPrompt && step.value !== 'done') {
+        const prompt = stepPrompt()
+        if (prompt) await botSay(prompt, 500)
+      }
+      return
+    }
+  }
+
+  // Grounded Q&A bank: many phrasings -> a specific grounded answer. Works in any step
+  // (even during onboarding) so rich questions get answered instead of being rejected.
+  if (
+    step.value !== 'error' &&
+    step.value !== 'submitting' &&
+    !kbm.extractEmail(body) &&
+    (step.value !== 'message' || (kbm.looksLikeQuestion(body) && !kbm.looksLikeMessageToJose(body)))
+  ) {
+    const extra = kbm.matchExtraFaq(kbm.normalizeChat(body))
+    if (extra) {
+      pendingClarify.value = null
+      takeUserMessage(text)
+      if (greeted) await botSay(greetBack(text), 400)
+      await botSay(t(extra.answer), 550)
+      if (step.value !== 'chat' && step.value !== 'done') {
         const prompt = stepPrompt()
         if (prompt) await botSay(prompt, 500)
       }
@@ -1846,19 +1923,39 @@ async function processMessage(text) {
       }
       const looksLikeEmailAttempt =
         /@|\.(com|id|co|net|org)\b/i.test(body) || !/\s/.test(body.trim())
+      if (looksLikeEmailAttempt) {
+        await botSay(
+          t({
+            id: 'Hmm, format emailnya kayaknya belum pas. Coba tulis ulang ya, contoh: nama@email.com',
+            en: "Hmm, that email format doesn't look quite right. Please try again, for example: name@email.com",
+            ja: 'うーん、メールアドレスの形式が正しくないようです。もう一度入力してください。例：name@email.com',
+          }),
+        )
+        return
+      }
+      // Bukan email dan jelas maksudnya lain: jangan maksa. Lepas gate email, lanjut ngobrol santai.
+      step.value = 'chat'
       await botSay(
-        looksLikeEmailAttempt
-          ? t({
-              id: 'Hmm, format emailnya kayaknya belum pas. Coba tulis ulang ya, contoh: nama@email.com',
-              en: "Hmm, that email format doesn't look quite right. Please try again, for example: name@email.com",
-              ja: 'うーん、メールアドレスの形式が正しくないようです。もう一度入力してください。例：name@email.com',
-            })
-          : t({
-              id: 'Itu kayaknya bukan email ya. Kalau belum mau kasih email juga gapapa, bilang aja "nanti aja", nanti kita ngobrol soal Jose dulu. Kalau mau lanjut, tulis email kamu, contoh: nama@email.com',
-              en: 'That doesn\'t look like an email address. If you\'d rather not share your email yet, that\'s fine, just say "maybe later" and we can talk about Jose first. To continue, type your email, for example: name@email.com',
-              ja: 'メールアドレスではないようです。まだメールアドレスを教えたくない場合は、「あとで」と入力してください。先にJoseについてお話しできます。続ける場合は、メールアドレスを入力してください。例：name@email.com',
-            }),
+        pick('emailSoftSkip', {
+          id: [
+            'Maaf, yang itu aku belum bisa jawab. Santai aja, emailnya nggak wajib kok. Kalau mau, tanya hal lain dulu. Ini yang bisa aku bantu:',
+            'Hmm, itu belum nyambung sama aku. Gapapa, emailnya nanti aja ya. Coba pilih salah satu topik di bawah ini:',
+            'Aku belum nangkep maksudnya, maaf ya. Email cuma perlu kalau mau kirim pesan ke Jose, jadi nggak usah buru-buru. Yuk, tanya yang ini dulu:',
+          ],
+          en: [
+            "Sorry, I can't answer that one. No worries, the email isn't required. Feel free to ask something else first, here's what I can help with:",
+            "Hmm, I didn't quite catch that. That's fine, the email can wait. Try one of these topics:",
+            "My bad, I didn't get that. The email is only needed if you want to message Jose, so no rush. Let's start with one of these:",
+          ],
+          ja: [
+            'すみません、それにはお答えできません。ご安心ください、メールアドレスは必須ではありません。よろしければ別のことを聞いてください。私がお手伝いできるのはこちらです。',
+            'うーん、うまく理解できませんでした。メールアドレスは後ほどで大丈夫です。下のトピックからお選びください。',
+            '申し訳ありません、うまく汲み取れませんでした。メールアドレスはJoseにメッセージを送る場合にのみ必要なので、お急ぎでなくて大丈夫です。まずはこちらからどうぞ。',
+          ],
+        }),
+        450,
       )
+      await botSay(kb.value.TOPICS_MENU_HTML, 400)
       return
     }
     if (!isValidEmail(email)) {
@@ -1943,7 +2040,10 @@ function toggleWidget() {
 watch(
   () => chatStore.isOpen,
   (open) => {
-    if (!open) return
+    if (!open) {
+      clearIdleTimer()
+      return
+    }
     if (messages.value.length === 0) restoreOrStartConversation()
     nextTick(() => chatInputEl.value?.focus())
   },

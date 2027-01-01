@@ -1,6 +1,7 @@
 import { PROFILE, PROJECTS as PROJECTS_ID, extractEmail } from './chatKnowledge.js'
 
 export { PROFILE, extractEmail }
+export { matchExtraFaq } from './chatKnowledge.js'
 
 const thumbOf = (title) => PROJECTS_ID.find((p) => p.title === title)?.image
 const IMAGE = {
@@ -571,7 +572,7 @@ const CONVO = {
   cert: /\b(certificates?|certifications?|certified|certs?|toefl|courses?|bootcamp|training)\b/,
   cv: /\b(cv|resume|curriculum\s+vitae)\b/,
   currentJob:
-    /\b(?:currently|now|these\s+days|at\s+the\s+moment|right\s+now)\b.*\b(?:work|works|working|job|position|role|employed|doing)\b|\bwhere\s+(?:does|do|is)\s+(?:he|jose)\s+work|\bwhere\s+(?:is\s+)?(?:he|jose)\s+working|\bcurrent\s+(?:job|role|position|employer|company|work)|\bwho\s+does\s+(?:he|jose)\s+work\s+for|\bwhat\s+does\s+(?:he|jose)\s+do\b|\bis\s+(?:he|jose)\s+(?:currently\s+)?employed/,
+    /\b(?:currently|now|these\s+days|at\s+the\s+moment|right\s+now)\b.*\b(?:work|works|working|job|position|role|employed|doing)\b|\bwhere\s+(?:does|do|is)\s+(?:he|jose)\s+work|\bwhere\s+(?:is\s+)?(?:he|jose)\s+working|\bcurrent\s+(?:job|role|position|employer|company|work)|\bwho\s+does\s+(?:he|jose)\s+work\s+for|\bwhat\s+does\s+(?:he|jose)\s+do\b|\bis\s+(?:he|jose)\s+(?:currently\s+)?employed|\bwhat\s+(?:is\s+|'?s\s+)?(?:he|jose)\s+(?:up\s+to|doing|working\s+on|busy\s+with)\b|\bkeeping\s+(?:him|jose)\s+busy\b/,
   location:
     /\bwhere\s+(?:does|is|do)\s+(?:he|jose)\s+(?:live|living|based|from|located|stay|staying)\b|\bwhere\s+(?:is\s+)?(?:he|jose)\s+from\b|\b(location|located|based\s+in|lives?\s+in|hometown|which\s+city|what\s+city)\b/,
   availability:

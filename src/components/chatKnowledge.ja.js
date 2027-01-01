@@ -2,6 +2,7 @@ import { PROFILE, PROJECTS as PROJECTS_ID, extractEmail as extractEmailBase } fr
 import * as en from './chatKnowledge.en.js'
 
 export { PROFILE }
+export { matchExtraFaq } from './chatKnowledge.js'
 
 const HAS_JA_RX = /[぀-ヿ㐀-䶿一-鿿豈-﫿々〆]/
 const hasJa = (text) => HAS_JA_RX.test(text || '')
@@ -628,7 +629,7 @@ const CONVO = {
   cert: /資格|免許|認定|修了証|証明書|サーティフィケート|toefl|toeic|講座|研修|ブートキャンプ|オンラインコース|\bcertificat\w*/,
   cv: /履歴書|職務経歴書|\bcv\b|\bresume\b|レジュメ/,
   currentJob:
-    /(?:今(?!まで|日)|現在|最近|現職)[^]*?(?:仕事|働|勤め|勤務|所属|職|何をして|なにして|何して|やって)|どこで働いて(?:い|る|ます)|どこに(?:勤めて|勤務)|勤務先|所属先|職業|何の仕事をして(?:い|る|ます)|どこの会社/,
+    /(?:今(?!まで|日)|現在|最近|現職)[^]*?(?:仕事|働|勤め|勤務|所属|職|何をして|なにして|何して|やって)|どこで働いて(?:い|る|ます)|どこに(?:勤めて|勤務)|勤務先|所属先|職業|何の仕事をして(?:い|る|ます)|どこの会社|近況|何をして(?:いる|います|る)/,
   currentJobPast: /いました|いた$|ていた|てた|ました|これまで|以前|過去/,
   currentJobNow: /今(?!まで)|現在|最近|現職/,
   location:

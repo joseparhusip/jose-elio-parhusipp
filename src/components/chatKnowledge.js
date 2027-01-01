@@ -566,6 +566,187 @@ export function findProjectMentions(norm) {
   return PROJECTS.filter((p) => found.includes(p.title))
 }
 
+// Grounded Q&A bank: many different phrasings -> one specific answer each.
+// Language-agnostic regexes (id/en/ja keywords together). Answers are trilingual {id,en,ja}.
+// Facts are taken straight from Jose's CV; kept factual, not hyperbolic.
+export const EXTRA_FAQS = [
+  {
+    key: 'yearsExperience',
+    rx: /berapa\s*(?:lama|tahun).*(?:pengalaman|kerja|ngoding|coding)|pengalaman(?:nya)?\s*berapa|sudah\s*berapa\s*(?:lama|tahun)|how\s*(?:long|many\s*years).*experience|years?\s*of\s*experience|経験.*(?:何年|どれ(?:くらい|ぐらい))|何年.*経験/i,
+    answer: {
+      id: 'Jose punya pengalaman langsung 2+ tahun membangun aplikasi web, mobile, dan data, lewat magang, satu peran sebagai developer, dan proyek-proyek (termasuk yang didanai dan akademis).',
+      en: 'Jose has 2+ years of hands-on experience building web, mobile, and data applications, through internships, a developer role, and funded and academic projects.',
+      ja: 'Joseはインターンシップ、開発者としての職務、助成・学術プロジェクトを通じて、Web・モバイル・データアプリの開発に2年以上の実務経験があります。',
+    },
+  },
+  {
+    key: 'healthcare',
+    rx: /\b(?:kesehatan|rumah\s*sakit|medis|klinik|pasien|healthcare|hospital|medical|clinic)\b|病院|医療|患者/i,
+    answer: {
+      id: 'Jose cukup sering di ranah kesehatan: <em>backend</em> MedCredix (kredensial multi-RS), <em>frontend</em> SIMRS (sistem informasi RS), dan aplikasi pasien JEC Eye Hospitals. Semuanya menyentuh data medis, jadi dia terbiasa soal keamanan dan privasi data pasien.',
+      en: 'Jose has worked a lot in healthcare: the MedCredix backend (multi-hospital credentialing), a SIMRS frontend (hospital information system), and the JEC Eye Hospitals patient app. All of them touch medical data, so he is used to patient data security and privacy.',
+      ja: 'Joseは医療分野の経験が豊富です。MedCredixのバックエンド（複数病院のクレデンシャリング）、SIMRS（病院情報システム）のフロントエンド、JEC眼科病院の患者向けアプリなど。いずれも医療データを扱うため、患者データのセキュリティとプライバシーに慣れています。',
+    },
+  },
+  {
+    key: 'ecommerce',
+    rx: /\b(?:e-?commerce|toko\s*online|jualan\s*online|belanja\s*online|marketplace|online\s*store|shop)\b|オンラインストア|ネットショップ|通販|ec\b/i,
+    answer: {
+      id: 'Ada beberapa: Domora (furnitur, Flutter + Go), Toko Kelontong Online (Vue + Go), Website Carter ULBI (PHP), dan Digimize (produk digital, Flutter + PHP). Rata-rata lengkap dengan pembayaran Midtrans, ongkir RajaOngkir, dan hak akses berbasis peran.',
+      en: 'A few: Domora (furniture, Flutter + Go), Toko Kelontong Online (Vue + Go), Website Carter ULBI (PHP), and Digimize (digital products, Flutter + PHP). Most come with Midtrans payments, RajaOngkir shipping, and role-based access.',
+      ja: 'いくつかあります。Domora（家具、Flutter + Go）、Toko Kelontong Online（Vue + Go）、Website Carter ULBI（PHP）、Digimize（デジタル商品、Flutter + PHP）。多くはMidtrans決済、RajaOngkir送料、ロールベースのアクセス制御を備えています。',
+    },
+  },
+  {
+    key: 'mobileDev',
+    rx: /\b(?:mobile|flutter|dart|android|aplikasi\s*(?:hp|ponsel|android)|app\s*android)\b|モバイル|アプリ(?:開発)?|スマホアプリ/i,
+    answer: {
+      id: 'Bisa. Jose bikin aplikasi Android dengan Flutter &amp; Dart: aplikasi pasien JEC (backend 170 <em>endpoint</em>, scan KTP/OCR, login Google), Domora (login wajah), dan Digimize. Biasanya dia kerjakan <em>end-to-end</em> sampai ke <em>backend</em>-nya.',
+      en: 'Yes. Jose builds Android apps with Flutter &amp; Dart: the JEC patient app (a 170-endpoint backend, ID-card OCR, Google sign-in), Domora (face login), and Digimize. He usually takes them end-to-end, down to the backend.',
+      ja: 'はい。JoseはFlutter &amp; DartでAndroidアプリを開発します。JEC患者向けアプリ（170エンドポイントのバックエンド、IDカードOCR、Googleログイン）、Domora（顔認証ログイン）、Digimizeなど。通常はバックエンドまでエンドツーエンドで手がけます。',
+    },
+  },
+  {
+    key: 'apiBackend',
+    rx: /\b(?:berapa\s*(?:banyak\s*)?(?:endpoint|api)|jumlah\s*(?:endpoint|api)|how\s*many\s*(?:endpoints?|apis?)|rest\s*api|api\s*development)\b|エンドポイント|いくつ.*api|api.*いくつ/i,
+    answer: {
+      id: 'Jose nyaman di <em>backend</em>. Contoh jumlah <em>endpoint</em> REST yang pernah dia bangun: 44 (MedCredix, Go), 170 (aplikasi JEC, Node.js), 137 (Domora, Go), dan 45 (Toko Kelontong, Go), semuanya didokumentasikan (Swagger/Postman).',
+      en: 'Jose is comfortable on the backend. Some REST endpoint counts he has built: 44 (MedCredix, Go), 170 (JEC app, Node.js), 137 (Domora, Go), and 45 (Toko Kelontong, Go), all documented (Swagger/Postman).',
+      ja: 'Joseはバックエンドが得意です。構築したREST APIのエンドポイント数の例：44（MedCredix、Go）、170（JECアプリ、Node.js）、137（Domora、Go）、45（Toko Kelontong、Go）。すべてSwagger/Postmanで文書化しています。',
+    },
+  },
+  {
+    key: 'security',
+    rx: /\b(?:keamanan|security|auth(?:entication|entikasi|orisasi)?|otentikasi|enkripsi|encrypt|rbac|jwt|login\s*aman)\b|セキュリティ|認証|暗号化/i,
+    answer: {
+      id: 'Dia terbiasa bikin autentikasi dan keamanan: JWT, RBAC per peran (bahkan sampai level tombol di MedCredix), bcrypt, pembatas percobaan login, CAPTCHA, <em>refresh token</em> sekali pakai, enkripsi dokumen AES-256-GCM, sampai login wajah dengan uji <em>liveness</em> di Domora.',
+      en: 'He is used to authentication and security: JWT, per-role RBAC (down to the button level in MedCredix), bcrypt, login rate limiting, CAPTCHA, single-use refresh tokens, AES-256-GCM document encryption, and even face login with a liveness check in Domora.',
+      ja: '認証とセキュリティに精通しています。JWT、ロール別RBAC（MedCredixではボタン単位まで）、bcrypt、ログイン試行回数の制限、CAPTCHA、使い捨てリフレッシュトークン、AES-256-GCMによる書類暗号化、さらにDomoraではライブネスチェック付きの顔認証ログインまで。',
+    },
+  },
+  {
+    key: 'payment',
+    rx: /\b(?:pembayaran|payment|midtrans|qris|bayar\s*online|payment\s*gateway|rajaongkir|ongkir|shipping\s*rate)\b|決済|支払(?:い)?|ペイメント/i,
+    answer: {
+      id: 'Sudah sering integrasi pembayaran: Midtrans Snap (virtual account, e-wallet, QRIS) dengan verifikasi <em>webhook</em> bertanda tangan, plus ongkir otomatis dari RajaOngkir. Terpakai di Domora, Toko Kelontong Online, Kindle Coffee, dan Website Carter ULBI.',
+      en: 'He has integrated payments many times: Midtrans Snap (virtual accounts, e-wallets, QRIS) with signature-verified webhooks, plus automatic RajaOngkir shipping rates. Used in Domora, Toko Kelontong Online, Kindle Coffee, and Website Carter ULBI.',
+      ja: '決済連携の経験が豊富です。署名検証付きWebhookを用いたMidtrans Snap（バーチャル口座、電子マネー、QRIS）と、RajaOngkirの自動送料計算。Domora、Toko Kelontong Online、Kindle Coffee、Website Carter ULBIで使用。',
+    },
+  },
+  {
+    key: 'dataBI',
+    rx: /\b(?:analis\w*\s*data|data\s*analy\w*|business\s*intelligence|\bbi\b|dashboard\s*data|power\s*bi|streamlit|plotly|etl|pandas|visualisasi\s*data)\b|データ分析|ビジネスインテリジェンス|ダッシュボード/i,
+    answer: {
+      id: 'Bisa. Proyek "Savvy" (Dashboard KOL): <em>pipeline</em> ETL dengan Python/Pandas dari data TikTok Shop, metrik turunan (GMV, engagement), dashboard 5 halaman dengan Streamlit + Plotly, dan insight otomatis dari Gemini API. Dia juga pakai Power BI dan Excel.',
+      en: 'Yes. The "Savvy" project (KOL Dashboard): an ETL pipeline in Python/Pandas over TikTok Shop data, derived metrics (GMV, engagement), a 5-page dashboard with Streamlit + Plotly, and automated insights from the Gemini API. He also uses Power BI and Excel.',
+      ja: 'はい。「Savvy」プロジェクト（KOLダッシュボード）：TikTok ShopデータをPython/PandasでETL処理し、派生指標（GMV、エンゲージメント）を算出、Streamlit + Plotlyで5ページのダッシュボードを構築、Gemini APIで自動インサイトを生成。Power BIやExcelも使用します。',
+    },
+  },
+  {
+    key: 'faceLogin',
+    rx: /\b(?:login\s*wajah|face\s*login|face\s*sign-?in|face\s*recognition|pengenalan\s*wajah|liveness)\b|顔認証|顔ログイン|フェイスログイン/i,
+    answer: {
+      id: 'Ya, di Domora. Login wajah pakai ML Kit + model MobileFaceNet (TFLite) langsung di HP, dengan tantangan <em>liveness</em> acak (menoleh kiri, kanan, atas, bawah), <em>template</em> wajah dienkripsi AES-256-GCM, dan terkunci setelah 5 kali gagal.',
+      en: 'Yes, in Domora. Face login runs ML Kit + a MobileFaceNet (TFLite) model on the phone, with a random liveness challenge (turn left, right, up, down), AES-256-GCM encrypted face templates, and a lockout after 5 failed attempts.',
+      ja: 'はい、Domoraで実装しています。顔認証ログインはML Kit + MobileFaceNet（TFLite）モデルを端末上で実行し、ランダムなライブネス課題（左右上下を向く）、AES-256-GCMで暗号化した顔テンプレート、5回失敗でのロックアウトを備えます。',
+    },
+  },
+  {
+    key: 'ocr',
+    rx: /\b(?:ocr|scan\s*ktp|baca\s*ktp|scan\s*kartu|tesseract|pindai\s*ktp)\b|ktp\s*scan|本人確認書類|カードのスキャン/i,
+    answer: {
+      id: 'Ya. Di aplikasi JEC, pendaftaran pakai scan KTP: kamera dengan panduan <em>overlay</em>, lalu server membaca teksnya dengan Tesseract.js (setelah pra-proses gambar dengan Sharp) untuk mengisi formulir otomatis.',
+      en: 'Yes. In the JEC app, registration uses ID-card (KTP) scanning: a guided camera overlay, then the server reads the text with Tesseract.js (after Sharp image preprocessing) to pre-fill the form.',
+      ja: 'はい。JECアプリの登録では本人確認書類（KTP）のスキャンを使用します。ガイド付きカメラオーバーレイで撮影し、サーバーがSharpで画像を前処理した後、Tesseract.jsで文字を読み取りフォームを自動入力します。',
+    },
+  },
+  {
+    key: 'deploy',
+    rx: /\b(?:deploy|deployment|devops|docker|kubernetes|server|hosting|vps|caddy|nginx|ci\/?cd)\b|デプロイ|サーバー|ホスティング/i,
+    answer: {
+      id: 'Terbiasa. Jose men-<em>deploy</em> dengan Docker Compose (<em>image</em> multi-stage, non-root) ke VPS Linux lewat terminal, dengan Caddy sebagai <em>reverse proxy</em> HTTPS otomatis dan Nginx. Lingkungannya dipisah: dev, sandbox, dan produksi.',
+      en: 'He is comfortable with it. Jose deploys with Docker Compose (multi-stage, non-root images) to a Linux VPS via the terminal, with Caddy as an automatic-HTTPS reverse proxy and Nginx. Environments are split into dev, sandbox, and production.',
+      ja: '慣れています。JoseはDocker Compose（マルチステージ・非rootイメージ）を用いて、ターミナル経由でLinux VPSにデプロイし、CaddyをHTTPS自動化のリバースプロキシ、Nginxを併用します。環境は開発・サンドボックス・本番に分離しています。',
+    },
+  },
+  {
+    key: 'database',
+    rx: /\b(?:database|basis\s*data|postgre\w*|mysql|redis|sql|erd|gorm|prisma|skema\s*(?:data|tabel))\b|データベース|データ設計/i,
+    answer: {
+      id: 'Jose mendesain database sendiri (ERD) dan pakai PostgreSQL, MySQL, dan Redis. Contoh skema: 33 tabel (MedCredix), 26 tabel (StokAlur), 25 tabel (Domora). Biasanya pakai GORM (Go) atau Prisma (Node.js).',
+      en: 'Jose designs his own databases (ERD) and uses PostgreSQL, MySQL, and Redis. Example schemas: 33 tables (MedCredix), 26 tables (StokAlur), 25 tables (Domora). He usually uses GORM (Go) or Prisma (Node.js).',
+      ja: 'JoseはERDでデータベースを自ら設計し、PostgreSQL、MySQL、Redisを使用します。スキーマ例：33テーブル（MedCredix）、26テーブル（StokAlur）、25テーブル（Domora）。通常はGORM（Go）やPrisma（Node.js）を使用します。',
+    },
+  },
+  {
+    key: 'publication',
+    rx: /\b(?:publikasi|jurnal|journal|paper|sinta|juisi|karya\s*ilmiah|terakreditasi)\b|論文|学術誌|ジャーナル/i,
+    answer: {
+      id: 'Ada. <em>Backend</em> IHSAN POS yang dia kerjakan di PT Pos Indonesia dipublikasikan di Jurnal JUISI (terakreditasi SINTA 5).',
+      en: 'Yes. The IHSAN POS backend he worked on at PT Pos Indonesia was published in the JUISI journal (SINTA 5 accredited).',
+      ja: 'あります。PT Pos Indonesiaで手がけたIHSAN POSのバックエンドは、JUISI誌（SINTA 5認定）に掲載されました。',
+    },
+  },
+  {
+    key: 'awards',
+    rx: /\b(?:penghargaan|prestasi|award|achievement|juara|menang\s*lomba|hibah|grant|beasiswa)\b|受賞|表彰|実績/i,
+    answer: {
+      id: 'Beberapa: hibah P2MW dari Kemendikbudristek untuk aplikasi <em>marketplace</em> UMKM di ULBI (2023), peserta ASEAN Data Science Explorers 2024 (SAP &amp; ASEAN Foundation), dan Indonesian Student Entrepreneur Camp (ISEC) 2023. Sertifikatnya ada di bagian <strong>Sertifikat</strong>.',
+      en: 'A few: a P2MW grant from the Ministry of Education for an MSME marketplace app at ULBI (2023), participant in ASEAN Data Science Explorers 2024 (SAP &amp; ASEAN Foundation), and the Indonesian Student Entrepreneur Camp (ISEC) 2023. The certificates are in the <strong>Certificates</strong> section.',
+      ja: 'いくつかあります。教育省によるP2MW助成金（ULBIのUMKM向けマーケットプレイスアプリ、2023年）、ASEAN Data Science Explorers 2024（SAP &amp; ASEAN Foundation）への参加、Indonesian Student Entrepreneur Camp（ISEC）2023など。証明書は<strong>資格・修了証</strong>のセクションにあります。',
+    },
+  },
+  {
+    key: 'testing',
+    rx: /\b(?:testing|pengujian|unit\s*test|qa\b|pest\b|black\s*box|\bsus\b|test\s*otomatis|automated\s*test)\b|テスト|品質保証/i,
+    answer: {
+      id: 'Dia biasa menulis <em>test</em>: <em>go test</em> (termasuk tes database dalam transaksi) dan <em>flutter test</em> di Domora, 190+ tes Pest di StokAlur, serta Black Box Testing dan pengukuran <em>usability</em> (SUS skor 79) di aplikasi JEC.',
+      en: 'He writes tests regularly: go test (including in-transaction database tests) and flutter test in Domora, 190+ Pest tests in StokAlur, plus Black Box Testing and usability measurement (SUS score 79) in the JEC app.',
+      ja: 'テストも日常的に書きます。Domoraでのgo test（トランザクション内のDBテストを含む）とflutter test、StokAlurでの190以上のPestテスト、JECアプリでのブラックボックステストとユーザビリティ測定（SUSスコア79）など。',
+    },
+  },
+  {
+    key: 'digimizeProject',
+    rx: /\bdigimize\b|デジマイズ/i,
+    answer: {
+      id: 'Digimize adalah aplikasi penjualan produk digital (Android) yang Jose bikin dengan Flutter &amp; Dart dan <em>backend</em> PHP native + MySQL; REST API-nya diuji dengan Postman. Nilai mata kuliahnya A.',
+      en: 'Digimize is a digital-product sales app (Android) Jose built with Flutter &amp; Dart and a native PHP + MySQL backend; its REST API was tested with Postman. It earned a course grade of A.',
+      ja: 'Digimizeは、JoseがFlutter &amp; DartとネイティブPHP + MySQLのバックエンドで開発したデジタル商品販売アプリ（Android）です。REST APIはPostmanで検証。科目評価はAでした。',
+    },
+  },
+  {
+    key: 'carterProject',
+    rx: /\b(?:carter\s*ulbi|website\s*carter|carter)\b|カーター/i,
+    answer: {
+      id: 'Website Carter ULBI adalah <em>e-commerce</em> dengan tiga peran (User, Admin, Seller): PHP native, MySQL, integrasi Midtrans dan RajaOngkir, <em>frontend</em> Bootstrap, dan di-<em>deploy</em> ke Jagoan Hosting. Nilai mata kuliahnya A.',
+      en: 'Website Carter ULBI is an e-commerce site with three roles (User, Admin, Seller): native PHP, MySQL, Midtrans and RajaOngkir integration, a Bootstrap frontend, deployed to Jagoan Hosting. It earned a course grade of A.',
+      ja: 'Website Carter ULBIは、3つの役割（User、Admin、Seller）を持つECサイトです。ネイティブPHP、MySQL、Midtrans・RajaOngkir連携、Bootstrapのフロントエンド、Jagoan Hostingへデプロイ。科目評価はAでした。',
+    },
+  },
+  {
+    key: 'dailyLife',
+    rx: /\b(?:kehidupan\s*sehari-?hari|sehari-?hari|keseharian|daily\s*life|day\s*to\s*day|kegiatan\s*harian)\b|日常(?:生活)?|普段/i,
+    answer: {
+      id: 'Dari sisi yang aku tahu, hari-hari Jose banyak di sekitar ngoding (web, mobile, data), dan di kampus dia aktif berorganisasi serta main musik di tim ibadah. Detail kehidupan pribadinya aku nggak pegang ya, tapi soal karya dan kegiatannya aku siap cerita.',
+      en: 'From what I know, Jose spends his days mostly around coding (web, mobile, data), and on campus he was active in organizations and played in a worship music team. I don\'t have his private life details, but I\'m happy to talk about his work and activities.',
+      ja: '私が把握している範囲では、Joseは日々コーディング（Web・モバイル・データ）に取り組み、大学では団体活動や礼拝音楽チームでの演奏に積極的でした。私生活の詳細は存じ上げませんが、作品や活動については喜んでお話しします。',
+    },
+  },
+  {
+    key: 'funFact',
+    rx: /\b(?:fun\s*fact|fakta\s*(?:menarik|unik)|hal\s*(?:menarik|unik)|sesuatu\s*yang\s*unik|something\s*interesting)\b|面白い(?:こと|話)|豆知識/i,
+    answer: {
+      id: 'Satu yang menarik: selain ngoding, Jose main piano dan bass di tim musik ibadah kampus (PMK). Jadi dia terbiasa "tampil", baik di atas panggung maupun di depan kode.',
+      en: 'One fun fact: besides coding, Jose plays piano and bass in his campus worship music team (PMK). So he\'s used to "performing", both on stage and in front of code.',
+      ja: '面白い点：コーディングのほかに、Joseはキャンパスの礼拝音楽チーム（PMK）でピアノとベースを演奏します。ステージでもコードの前でも「パフォーマンス」に慣れているわけです。',
+    },
+  },
+]
+
+export function matchExtraFaq(norm) {
+  return EXTRA_FAQS.find((f) => f.rx.test(norm)) || null
+}
+
 const CONVO = {
   rude: /\b(anjing|bangsat|bodoh|goblok|goblog|tolol|bego|kampret|brengsek|sampah|idiot|stupid)\b/,
   laugh: /^(?:w?k+w+k*[wk]*|(?:ha)+h?|(?:he)+h?|(?:hi)+h?|lol|lmao|xixi+|awok\w*)[\s!.~]*$/,
@@ -584,7 +765,7 @@ const CONVO = {
   cert: /\b(sertifikat|sertifikasi|certified|certificate|certification)(?:nya)?\b/,
   cv: /\b(cv|resume|curriculum)(?:nya)?\b/,
   currentJob:
-    /\b(?:sekarang|saat\s*ini|lagi|currently|now)\b.*\b(?:kerja|bekerja|ngantor|kantor|posisi|jabatan)\b|\bkerja\s*(?:di\s*)?mana\b|\bkantor(?:nya)?\s*(?:di\s*)?mana\b/,
+    /\b(?:sekarang|saat\s*ini|lagi|currently|now)\b.*\b(?:kerja|bekerja|ngantor|kantor|posisi|jabatan)\b|\bkerja\s*(?:di\s*)?mana\b|\bkantor(?:nya)?\s*(?:di\s*)?mana\b|\bkesibukan(?:nya)?\b|\blagi\s*(?:ngapain|sibuk|apa)\b|\bngapain\s*(?:aja\s*)?(?:jose|dia)\b/,
   location:
     /\b(tinggal|domisili|berdomisili|lokasi(?:nya)?|asal(?:nya)?)\b|\b(?:jose|dia)\s*(?:dari|di|tinggal\s*di)\s*mana\b|\bdari\s*mana\b/,
   availability:
