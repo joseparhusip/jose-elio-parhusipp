@@ -29,7 +29,7 @@ export function extractEmail(rawText) {
 
 export const ABOUT_HTML = [
   '<p><strong>Jose Elio Parhusip, S.Bns.</strong>をご紹介します。</p>',
-  '<p>バンドンにあるUniversitas Logistik dan Bisnis Internasional（ULBI）でデジタルビジネスの学士号を取得しました。現在は契約のFull Stack DeveloperとしてPT Sistem Pelayanan Kesehatan dan Data（SPKD）の開発に携わり、GoでMedCredixのバックエンドを構築しています。</p>',
+  '<p>バンドンにあるUniversitas Logistik dan Bisnis Internasional（ULBI）でデジタルビジネスの学士号を取得しました。直近では契約のFull Stack DeveloperとしてPT Sistem Pelayanan Kesehatan dan Data（SPKD）の開発に携わり（2027年1月まで）、GoでMedCredixのバックエンドを構築しました。</p>',
   '<p>Web・モバイル・データ・AIの分野に強い関心を持っています。React.js、Vue.js、Node.js、PHP、MySQL、PostgreSQLを使ったアプリケーションを一貫して開発でき、システムモデリング（UML・ERD・フローチャート）から、MidtransやRajaOngkirと連携したECシステム、PythonとStreamlitによるデータ可視化まで手がけてきました。モバイルではFlutterとDartでアプリを開発しています。SAPの認定資格も取得しています。</p>',
   '<ul class="chat-widget__highlight-list">',
   '<li><strong>フルスタック・モバイル：</strong>フロントエンドからバックエンド、データベースまで、WebアプリとFlutterによるモバイルアプリの両方を一貫して開発できます。</li>',
@@ -65,7 +65,7 @@ export const OFFTOPIC_HTML =
 
 export const EXPERIENCES = [
   {
-    period: '2026年10月〜現在',
+    period: '2026年10月〜2027年1月',
     role: 'Full Stack Developer',
     company: 'PT Sistem Pelayanan Kesehatan dan Data（SPKD）、南ジャカルタ（契約）',
     summary:
@@ -485,7 +485,7 @@ export const NO_RX = new RegExp(
 )
 
 export const ABOUT_SHORT_HTML =
-  '<p>簡単にご紹介すると、<strong>Jose Elio Parhusip</strong>はULBI（バンドン）でデジタルビジネスを学んだ卒業生で、現在は契約のFull Stack DeveloperとしてPT SPKDの開発に携わっています。Webアプリやモバイルアプリ、データダッシュボードの開発を得意としています。</p>'
+  '<p>簡単にご紹介すると、<strong>Jose Elio Parhusip</strong>はULBI（バンドン）でデジタルビジネスを学んだ卒業生で、直近では契約のFull Stack DeveloperとしてPT SPKDの開発に携わりました。Webアプリやモバイルアプリ、データダッシュボードの開発を得意としています。</p>'
 
 const TECHS = [
   { name: 'Flutter', rx: /flutter|フラッター/ },

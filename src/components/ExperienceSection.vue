@@ -48,7 +48,7 @@ function tagIcon(tag) {
 
 const experiences = [
   {
-    period: { id: 'Oktober 2026 — Sekarang', en: 'Oct 2026 – Present', ja: '2026年10月〜現在' },
+    period: { id: 'Oktober 2026 — Januari 2027', en: 'Oct 2026 – Jan 2027', ja: '2026年10月〜2027年1月' },
     role: 'Full Stack Developer',
     company: {
       id: 'Kontrak — PT Sistem Pelayanan Kesehatan dan Data (SPKD)',
@@ -57,7 +57,6 @@ const experiences = [
     },
     short: 'SPKD',
     logo: spkdLogo,
-    current: true,
     desc: {
       id: [
         'Mengerjakan backend MedCredix, platform multi-rumah sakit untuk menilai kesiapan kredensial RS secara otomatis dari data operasional RS.',

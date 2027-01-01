@@ -650,10 +650,10 @@ async function answerConversation(intent, body) {
     const now = kb.value.EXPERIENCES[0]
     await botSay(
       en
-        ? `Jose currently works as a contract ${now.role} for PT Sistem Pelayanan Kesehatan dan Data (SPKD) in South Jakarta. There, he builds the MedCredix backend with Go, Gin, and PostgreSQL.`
+        ? `Jose most recently worked as a contract ${now.role} for PT Sistem Pelayanan Kesehatan dan Data (SPKD) in South Jakarta, through January 2027. There, he built the MedCredix backend with Go, Gin, and PostgreSQL.`
         : ja
-          ? `Joseは現在、南ジャカルタのPT Sistem Pelayanan Kesehatan dan Data（SPKD）で、契約の${now.role}として働いています。MedCredixのバックエンドをGo・Gin・PostgreSQLで開発しています。`
-          : `Sekarang Jose kerja sebagai ${now.role}, ${now.company.charAt(0).toLowerCase()}${now.company.slice(1)}. Di sana dia ngerjain <em>backend</em> MedCredix pakai Go, Gin, dan PostgreSQL.`,
+          ? `Joseは南ジャカルタのPT Sistem Pelayanan Kesehatan dan Data（SPKD）で、2027年1月まで契約の${now.role}として働きました。MedCredixのバックエンドをGo・Gin・PostgreSQLで開発しました。`
+          : `Terakhir Jose kerja sebagai ${now.role}, ${now.company.charAt(0).toLowerCase()}${now.company.slice(1)}. Di sana dia ngerjain <em>backend</em> MedCredix pakai Go, Gin, dan PostgreSQL — kontraknya selesai Januari 2027.`,
       550,
     )
     return false

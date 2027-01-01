@@ -18,7 +18,7 @@ export const PROFILE = {
 
 export const ABOUT_HTML = [
   '<p>Kenalin, ini <strong>Jose Elio Parhusip, S.Bns.</strong>!</p>',
-  '<p>Lulusan S1 Bisnis Digital dari Universitas Logistik dan Bisnis Internasional (ULBI), Bandung. Saat ini bekerja sebagai <em>Full Stack Developer</em> (kontrak) untuk PT Sistem Pelayanan Kesehatan dan Data (SPKD), membangun <em>backend</em> MedCredix dengan Go.</p>',
+  '<p>Lulusan S1 Bisnis Digital dari Universitas Logistik dan Bisnis Internasional (ULBI), Bandung. Baru saja menyelesaikan kontrak sebagai <em>Full Stack Developer</em> di PT Sistem Pelayanan Kesehatan dan Data (SPKD) hingga Januari 2027, membangun <em>backend</em> MedCredix dengan Go.</p>',
   '<p>Punya minat besar di web, mobile, data, dan AI. Terbiasa membangun aplikasi <em>end-to-end</em> dengan React.js, Vue.js, Node.js, PHP, MySQL, dan PostgreSQL, mulai dari pemodelan sistem (UML, ERD, Flowchart), sistem <em>e-commerce</em> dengan integrasi Midtrans dan RajaOngkir, sampai visualisasi data dengan Python dan Streamlit. Di sisi mobile, mengembangkan aplikasi dengan Flutter dan Dart. Bersertifikasi SAP.</p>',
   '<ul class="chat-widget__highlight-list">',
   '<li><strong><em>Full-stack</em> dan mobile:</strong> terbiasa membangun aplikasi <em>end-to-end</em>, dari <em>frontend</em>, <em>backend</em>, sampai basis data, untuk web maupun mobile dengan Flutter.</li>',
@@ -54,7 +54,7 @@ export const OFFTOPIC_HTML =
 
 export const EXPERIENCES = [
   {
-    period: 'Oktober 2026 sampai sekarang',
+    period: 'Oktober 2026 – Januari 2027',
     role: '<em>Full Stack Developer</em>',
     company: 'Kontrak dengan PT Sistem Pelayanan Kesehatan dan Data (SPKD), Jakarta Selatan',
     summary:
@@ -481,7 +481,7 @@ export const NO_RX =
   /^(?:tidak|no|nope|skip|nanti|ntar|gausah|ga usah|gak usah|udah|cukup|engga|nggak|gak|ga|belum)(?:\s+(?:dulu|deh|aja|saja|kak|usah|perlu|makasih|mau|cukup))*[\s!.~]*$/i
 
 export const ABOUT_SHORT_HTML =
-  '<p>Singkatnya, <strong>Jose Elio Parhusip</strong> itu lulusan S1 Bisnis Digital ULBI Bandung yang sekarang kerja sebagai <em>Full Stack Developer</em> di PT SPKD. Dia senang bikin aplikasi web, mobile, sampai dasbor data.</p>'
+  '<p>Singkatnya, <strong>Jose Elio Parhusip</strong> itu lulusan S1 Bisnis Digital ULBI Bandung yang baru saja menyelesaikan kontrak sebagai <em>Full Stack Developer</em> di PT SPKD. Dia senang bikin aplikasi web, mobile, sampai dasbor data.</p>'
 
 const TECHS = [
   { name: 'Flutter', rx: /\bflutter/ },

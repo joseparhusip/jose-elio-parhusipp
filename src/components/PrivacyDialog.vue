@@ -3,7 +3,7 @@ import { nextTick, ref, watch } from 'vue'
 import { privacyOpen, closePrivacy } from '@/composables/usePrivacy'
 import { lang, t, LOCALES } from '@/composables/useLang'
 
-const UPDATED = { iso: '2026-11-07', label: { id: '7 Nov 2026', en: 'Nov 7, 2026' } }
+const UPDATED = { iso: '2027-01-01', label: { id: '1 Jan 2027', en: 'Jan 1, 2027' } }
 UPDATED.label.ja = new Intl.DateTimeFormat(LOCALES.ja, { dateStyle: 'long' }).format(new Date(`${UPDATED.iso}T00:00:00`))
 const CONTACT_EMAIL = 'joseparhusip7@gmail.com'
 const [MAIL_USER, MAIL_DOMAIN] = CONTACT_EMAIL.split('@')
