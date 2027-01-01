@@ -42,7 +42,7 @@ export const TOPICS_HTML = [
 ].join('')
 
 export const OFFTOPIC_HTML =
-  "<p>Hmm, that's outside what I can help with here. I can only tell you about Jose: his profile, education, work experience, projects, or how to contact him directly. Feel free to ask about any of those.</p>"
+  "<p>Jose isn't here to answer in person right now, but don't worry, I'm his assistant and I know him well. That one is just a little outside my range. What I'm best at is his profile, education, work experience, projects, campus activities, and how to reach him. Where would you like to start?</p>"
 
 export const EXPERIENCES = [
   {
@@ -54,7 +54,7 @@ export const EXPERIENCES = [
     tags: ['Go', 'Gin', 'PostgreSQL'],
   },
   {
-    period: 'Aug 2025 – Sep 2025',
+    period: 'Jul 2025 – Sep 2025',
     role: 'Mobile Developer',
     company: 'Solo project for JEC Eye Hospitals &amp; Clinics',
     summary:
@@ -110,6 +110,16 @@ export function buildExperienceListHtml() {
 }
 
 const PROJECT_TEXT = {
+  Domora: {
+    summary:
+      'A full-stack furniture store built solo from three sides: an Android app (Flutter), a Go + PostgreSQL + Redis backend, and a Vue admin panel. It has face sign-in (ML Kit + MobileFaceNet with a liveness check), a 120-product catalog, flash sales, checkout with RajaOngkir shipping and Midtrans payments, Firebase notifications, and an audit log.',
+    tags: ['Flutter', 'Go', 'Vue.js', 'Midtrans'],
+  },
+  StokAlur: {
+    summary:
+      'A full-stack inter-branch stock request system (Laravel, Filament, Livewire, PostgreSQL): a branch requests, a supervisor approves, the warehouse ships, and the branch confirms receipt, with automatic stock mutations, signed PDF waybills, QR labels, a location map, and a KPI dashboard.',
+    tags: ['PHP', 'Laravel', 'Filament', 'PostgreSQL'],
+  },
   MedCredix: {
     summary:
       'Contract project for PT SPKD: the backend of a multi-hospital credentialing readiness platform (Go, Gin, PostgreSQL) with a hospital readiness scoring engine, JWT and RBAC security, a medical staff credentialing workflow, and SIMRS integration through FHIR.',
@@ -524,6 +534,8 @@ export function findTechEvidence(tech) {
 }
 
 const PROJECT_ALIASES = [
+  { title: 'Domora', rx: /\bdomora\b|\bfurniture\b|\bface\s*login\b|\bface\s*sign-?in\b/ },
+  { title: 'StokAlur', rx: /\bstok\s*alur\b|\bstokalur\b/ },
   { title: 'MedCredix', rx: /\bmed\s*credix\b|\bcredentialing\s+(?:platform|readiness)/ },
   { title: 'SIMRS Dashboard', rx: /\bsimrs\b|\bhospital\s+information\s+system/ },
   { title: 'Dashboard KOL', rx: /\bdashboard\s*kol\b|\bkol\s+dashboard\b|\bkol\b|\bsavvy\b|tiktok/ },
@@ -594,6 +606,15 @@ const CONVO = {
   apology: /^(?:sorry|my\s+bad|apologies|i\s+apologi[sz]e|oops|excuse\s+me)\b/,
   askPermission:
     /^(?:can|may|could)\s+i\s+(?:ask|have\s+a\s+question)\b|^i\s+have\s+a\s+(?:quick\s+)?question\b/,
+
+  strengths:
+    /\b(why\s+(?:should\s+(?:i|we)\s+)?(?:hire|pick|choose|recruit|go\s+with)|strengths?|selling\s+point|value\s+add|what\s+makes\s+(?:him|jose)\s+(?:stand\s+out|different|a\s+good)|stand\s+out|why\s+jose)\b/,
+  workStyle:
+    /\b(work\s+style|working\s+style|how\s+does\s+(?:he|jose)\s+work|remote|wfh|work\s+from\s+home|onsite|on-?site|hybrid|team\s+player|work\s+in\s+a\s+team|solo|independently)\b/,
+  joseHobby:
+    /\b(hobb(?:y|ies)|free\s+time|outside\s+(?:of\s+)?work|pastime|plays?\s+(?:music|the\s+)?(?:piano|keyboard|bass|guitar|an?\s+instrument)|pianist|bassist|into\s+music)\b/,
+  campusLife:
+    /\b(organi[sz]ations?|student\s+(?:org\w*|association|bod(?:y|ies)|activit\w*)|himabig|ukm|pmk|p2mw|competitions?|campus\s+(?:life|activit\w*)|extracurricular|worship\s+(?:team|band)|church\s+(?:band|music))\b/,
 }
 
 const GUARD = {
@@ -691,6 +712,10 @@ export function matchConversation(rawText) {
   if (CONVO.cv.test(norm)) return { type: 'cv' }
   if (CONVO.currentJob.test(norm)) return { type: 'currentJob' }
   if (CONVO.availability.test(norm)) return { type: 'availability' }
+  if (CONVO.campusLife.test(norm)) return { type: 'campusLife' }
+  if (CONVO.joseHobby.test(norm)) return { type: 'joseHobby' }
+  if (CONVO.strengths.test(norm)) return { type: 'strengths' }
+  if (CONVO.workStyle.test(norm)) return { type: 'workStyle' }
 
   const projects = findProjectMentions(norm)
   if (projects.length) return { type: 'projectDetail', projects }

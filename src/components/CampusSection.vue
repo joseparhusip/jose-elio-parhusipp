@@ -65,8 +65,8 @@ const activities = [
     kind: { id: 'Himpunan', en: 'Student Assoc.', ja: '学生会' },
     title: 'HIMABIG',
     role: {
-      id: 'Vice Human Capital & Governance',
-      en: 'Vice Human Capital & Governance',
+      id: 'Deputy Human Capital & Governance',
+      en: 'Deputy Human Capital & Governance',
       ja: '副 — 人材・ガバナンス',
     },
     org: {
@@ -77,7 +77,7 @@ const activities = [
     period: '2022–2023',
     desc: {
       id: 'Sebagai Wakil Human Capital & Governance, saya membantu rekrutmen dan seleksi pengurus, menyusun target, jadwal, dan anggaran, serta menjadi panitia dan komite pengarah di berbagai acara himpunan dan kampus.',
-      en: 'As Vice for Human Capital & Governance, I helped recruit and select board members, set targets, schedules, and budgets, and served on committees and the steering team across association and campus events.',
+      en: 'As Deputy for Human Capital & Governance, I helped recruit and select board members, set targets, schedules, and budgets, and served on committees and the steering team across association and campus events.',
       ja: '人材・ガバナンス担当の副責任者として、役員の採用・選考、目標・スケジュール・予算の策定を担い、学生会や学内イベントの運営委員・運営指導を務めました。',
     },
     tags: [

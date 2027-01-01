@@ -61,7 +61,7 @@ export const TOPICS_HTML = [
 ].join('')
 
 export const OFFTOPIC_HTML =
-  '<p>申し訳ありません、そのご質問はこちらではお答えできません。私がご案内できるのは、Joseのプロフィール、学歴、職務経験、プロジェクト、連絡方法についてです。よろしければ、これらについてお気軽にお聞きください。</p>'
+  '<p>あいにく今Joseは直接お返事できないのですが、ご安心ください。私は彼のアシスタントで、彼のことはよく知っています。ただ、そのご質問は少し私の範囲の外なんです。私が得意なのは、Joseのプロフィール、学歴、職務経験、プロジェクト、学生時代の活動、そして連絡方法です。どれからお話ししましょうか？</p>'
 
 export const EXPERIENCES = [
   {
@@ -73,7 +73,7 @@ export const EXPERIENCES = [
     tags: ['Go', 'Gin', 'PostgreSQL'],
   },
   {
-    period: '2025年8月〜2025年9月',
+    period: '2025年7月〜2025年9月',
     role: 'Mobile Developer',
     company: 'JEC Eye Hospitals &amp; Clinics向け個人プロジェクト',
     summary:
@@ -129,6 +129,16 @@ export function buildExperienceListHtml() {
 }
 
 const PROJECT_TEXT = {
+  Domora: {
+    summary:
+      '一人で開発したフルスタックの家具ストアです。Androidアプリ（Flutter）、Go + PostgreSQL + Redisのバックエンド、Vueの管理画面の3つで構成しています。顔認証ログイン（ML Kit + MobileFaceNet、ライブネスチェック付き）、120商品のカタログ、タイムセール、RajaOngkirの送料とMidtrans決済によるチェックアウト、Firebase通知、監査ログを備えています。',
+    tags: ['Flutter', 'Go', 'Vue.js', 'Midtrans'],
+  },
+  StokAlur: {
+    summary:
+      'Laravel・Filamentで構築したフルスタックの拠点間在庫リクエストシステム（Livewire、PostgreSQL）です。拠点が申請し、スーパーバイザーが承認し、倉庫が出荷し、拠点が受領を確認します。在庫の自動更新、電子署名付きPDF送り状、QRラベル、位置マップ、KPIダッシュボードを備えています。',
+    tags: ['PHP', 'Laravel', 'Filament', 'PostgreSQL'],
+  },
   MedCredix: {
     summary:
       'PT SPKDとの契約案件です。複数の病院を対象としたクレデンシャリング準備状況プラットフォームのバックエンド（Go・Gin・PostgreSQL）で、病院の準備度スコアリングエンジン、JWTとRBACによるセキュリティ、医療スタッフの資格審査ワークフロー、FHIRを介したSIMRS連携を備えています。',
@@ -175,7 +185,7 @@ const ABOUT_JOSE_RX = /jose|ジョセ|ジョゼ|ホセ|ジョーセ|彼(?!女)|�
 
 const RX = {
   education:
-    /学歴|大学|学校|卒業|専攻|学位|学士|学部|学科|在学|出身校|母校|大学院|学生時代|キャンパス|勉強して|何を勉強|学んだ|学んで|ulbi|\b(?:education|university|college|degree|major|graduat\w*|bachelor\w*|campus)\b/,
+    /学歴|大学|学校|卒業|新卒|専攻|学位|学士|学部|学科|在学|出身校|母校|大学院|学生時代|キャンパス|勉強して|何を勉強|学んだ|学んで|ulbi|\b(?:education|university|college|degree|major|graduat\w*|bachelor\w*|campus)\b/,
   projects:
     /プロジェクト|ぷろじぇくと|作品|制作物|制作実績|実績|作ったもの|作った物|つくったもの|作ったアプリ|作ったサイト|作ったシステム|開発したもの|開発したアプリ|手がけた|手掛けた|ポートフォリオ|成果物|アプリ|デモ|\b(?:projects?|portfolio|works|apps?|demo)\b/,
   contactStrong:
@@ -571,6 +581,8 @@ export function findTechEvidence(tech) {
 }
 
 const PROJECT_ALIASES = [
+  { title: 'Domora', rx: /domora|ドモラ|家具|顔認証|顔ログイン|フェイスログイン/ },
+  { title: 'StokAlur', rx: /stok\s*alur|stokalur|ストックアルール|在庫リクエスト/ },
   { title: 'MedCredix', rx: /med\s*credix|メドクレディックス|クレデンシャリング/ },
   { title: 'SIMRS Dashboard', rx: /simrs|病院情報システム|電子カルテ/ },
   { title: 'Dashboard KOL', rx: /dashboard\s*kol|kol\s*dashboard|\bkol\b|savvy|tiktok|ティックトック|ティックトック/ },
@@ -654,6 +666,15 @@ const CONVO = {
     /^(?:すみません|すいません|ごめん|ごめんなさい|ごめんね|失礼しました|申し訳(?:ない|ありません|ございません))(?:でした)?(?:[\s!.]*(?:間違え(?:ました|た)|打ち間違い|まちがえた))?[\s!.]*$/,
   askPermission:
     /^(?:すみません|すいません|あの)?\s*(?:質問(?:があります|があるんですが|があるのですが|してもいい(?:ですか)?|していい(?:ですか)?|いいですか|できますか|ある)|(?:聞いて|お聞きして|伺って)(?:も)?(?:いい|よろしい)(?:ですか|でしょうか)?|聞きたいことが(?:あります|ある|あるんですが)|ちょっといい(?:ですか)?|ちょっと質問)\??$/,
+
+  strengths:
+    /(?:なぜ|どうして|なんで)[^]*(?:採用|雇|選|起用)|強み|長所|セールスポイント|魅力|アピール(?:ポイント)?|推し(?:ポイント)?|何が(?:すごい|優れ|得意)/,
+  workStyle:
+    /働き方|仕事の(?:進め方|スタイル|仕方)|リモート|在宅|出社|テレワーク|ハイブリッド|チーム(?:で|ワーク)|一人で/,
+  joseHobby:
+    /趣味|余暇|オフの|仕事(?:以外|の合間)|楽器|ピアノ|キーボード|ベース|ギター|バンド|音楽活動/,
+  campusLife:
+    /団体|サークル|部活|課外|組織|himabig|ukm|pmk|p2mw|コンテスト|大会|コンペ|キャンパス(?:生活|活動|ライフ)|学生活動|礼拝(?:チーム|バンド)|賛美/,
 }
 
 const GUARD = {
@@ -795,6 +816,10 @@ export function matchConversation(rawText) {
   ) {
     return { type: 'currentJob' }
   }
+  if (CONVO.campusLife.test(norm)) return { type: 'campusLife' }
+  if (CONVO.joseHobby.test(norm)) return { type: 'joseHobby' }
+  if (CONVO.strengths.test(norm)) return { type: 'strengths' }
+  if (CONVO.workStyle.test(norm)) return { type: 'workStyle' }
 
   const projects = findProjectMentions(norm)
   if (projects.length) return { type: 'projectDetail', projects }

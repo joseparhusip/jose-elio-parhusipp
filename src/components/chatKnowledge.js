@@ -7,6 +7,7 @@ import kindleCoffeeThumb from './img-proyek/img-kindle-coffee/img-kindle-beranda
 import medcredixThumb from './img-proyek/img-medcredix/img-medcredix-risk-radar.webp'
 import simrsThumb from './img-proyek/img-simrs/img-simrs-kunjungan.webp'
 import stokalurThumb from './img-proyek/img-stokalur/img-stokalur-dashboard.webp'
+import domoraThumb from './img-proyek/img-domora/domora-cover.webp'
 
 export const PROFILE = {
   fullName: 'Jose Elio Parhusip, S.Bns.',
@@ -50,7 +51,7 @@ export const TOPICS_HTML = [
 ].join('')
 
 export const OFFTOPIC_HTML =
-  '<p>Hmm, itu di luar hal yang bisa aku bantu jawab di sini. Aku cuma bisa cerita soal Jose: profil, pendidikan, pengalaman kerja, proyek-proyek, atau cara menghubungi dia langsung. Coba tanya soal itu ya.</p>'
+  '<p>Jose lagi nggak di sini buat jawab langsung, tapi tenang, aku asistennya dan cukup hafal soal dia. Cuma, yang itu di luar jangkauanku ya. Aku paling siap cerita soal profil Jose, pendidikan, pengalaman kerja, proyek, kegiatan kampus, sampai cara menghubungi dia. Mau mulai dari yang mana?</p>'
 
 export const EXPERIENCES = [
   {
@@ -62,7 +63,7 @@ export const EXPERIENCES = [
     tags: ['Go', 'Gin', 'PostgreSQL'],
   },
   {
-    period: 'Agustus 2025 sampai September 2025',
+    period: 'Juli 2025 sampai September 2025',
     role: '<em>Mobile Developer</em>',
     company: '<em>Solo Project</em> untuk JEC Eye Hospitals &amp; Clinics',
     summary:
@@ -135,6 +136,14 @@ export const PROJECTS = [
     internal: true,
   },
   {
+    title: 'Domora',
+    summary:
+      'Toko furnitur <em>full stack</em> yang dibangun sendiri dari tiga sisi: aplikasi Android (Flutter), <em>backend</em> Go + PostgreSQL + Redis, dan panel admin Vue. Punya login wajah (ML Kit + MobileFaceNet dengan uji liveness), katalog 120 produk, flash sale, checkout dengan ongkir RajaOngkir dan pembayaran Midtrans, notifikasi Firebase, serta audit log.',
+    image: domoraThumb,
+    tags: ['Flutter', 'Go', 'Vue.js', 'Midtrans'],
+    codeHref: 'https://github.com/joseparhusip',
+  },
+  {
     title: 'StokAlur',
     summary:
       'Sistem permintaan barang dan stok antar cabang <em>full stack</em> (Laravel, Filament, Livewire, PostgreSQL). Cabang mengajukan, supervisor menyetujui, gudang mengirim, cabang menerima, dengan mutasi stok otomatis, surat jalan PDF bertanda tangan, label QR, peta lokasi, dan dashboard KPI.',
@@ -200,7 +209,7 @@ export const PROJECTS = [
 
 const RX = {
   education:
-    /\b(kuliah|pendidikan|sekolah|universitas|kampus|jurusan|ulbi|almamater|s1|ipk|lulusan|education|study|studied|degree|university|college)/i,
+    /\b(kuliah|pendidikan|sekolah|universitas|kampus|jurusan|ulbi|almamater|s1|ipk|lulus|lulusan|wisuda|alumni|angkatan|fresh\s*grad\w*|education|study|studied|degree|university|college|graduate|graduated|major)/i,
   projects: /\b(proyek|project|projek|portofolio|portfolio|karya|hasil\s*kerja|works?\b)/i,
   experience:
     /\b(pengalaman|experience|karir|karier|riwayat\s*kerja|job|career|magang|internship)\b|\bkerja(?!in)/i,
@@ -539,6 +548,8 @@ export function findTechEvidence(tech) {
 }
 
 const PROJECT_ALIASES = [
+  { title: 'Domora', rx: /\bdomora\b|\bfurnitur|\bface\s*login\b|\blogin\s*wajah\b/ },
+  { title: 'StokAlur', rx: /\bstok\s*alur\b|\bstokalur\b/ },
   { title: 'MedCredix', rx: /\bmed\s*credix\b|\bkredensial\s+(?:rs|rumah\s+sakit)/ },
   { title: 'SIMRS Dashboard', rx: /\bsimrs\b|\bsistem\s+informasi\s+rumah\s+sakit/ },
   { title: 'Dashboard KOL', rx: /\bdashboard\s*kol\b|\bkol\b|\bsavvy\b|tiktok/ },
@@ -605,6 +616,15 @@ const CONVO = {
   botLikes: /\bkamu\s*(?:suka|senang|hobi(?:nya)?)\s*(?:apa|ngapain)?\b|\bhobi\s*kamu\b/,
   apology: /^(?:maaf|maafin|mohon\s*maaf|sorry|sori|punten|ampun)\b/,
   askPermission: /^(?:boleh|bisa|mau|izin|ijin|permisi)\s*(?:aku|saya)?\s*(?:tanya|nanya|bertanya|minta\s*tolong)\b/,
+
+  strengths:
+    /\b(kelebihan|keunggulan|kekuatan|nilai\s*(?:plus|lebih|jual)|strength|kenapa\s*(?:harus\s*)?(?:pilih|milih|rekrut|merekrut|ngerekrut|hire)|alasan\s*(?:pilih|milih|rekrut|hire))\b/,
+  workStyle:
+    /\b(cara\s*kerja|gaya\s*kerja|etos\s*kerja|work\s*style|remote|remot|wfh|wfo|onsite|on-?site|kerja\s*(?:dari\s*rumah|jarak\s*jauh|tim|sendiri|bareng|sama\s*tim))\b/,
+  joseHobby:
+    /\b(hobi|hobby|main\s*(?:musik|alat\s*musik|piano|keyboard|bass|gitar)|nge-?band|alat\s*musik|pianis|bassist|waktu\s*luang|di\s*luar\s*(?:kerja|koding|ngoding))\b/,
+  campusLife:
+    /\b(organisasi|himpunan|himabig|ukm|pmk|p2mw|lomba|kegiatan\s*kampus|aktif\s*(?:di\s*)?kampus|komunitas\s*kampus|kehidupan\s*kampus)\b/,
 }
 
 const GUARD = {
@@ -702,6 +722,10 @@ export function matchConversation(rawText) {
   if (CONVO.cv.test(norm)) return { type: 'cv' }
   if (CONVO.currentJob.test(norm)) return { type: 'currentJob' }
   if (CONVO.availability.test(norm)) return { type: 'availability' }
+  if (CONVO.campusLife.test(norm)) return { type: 'campusLife' }
+  if (CONVO.joseHobby.test(norm)) return { type: 'joseHobby' }
+  if (CONVO.strengths.test(norm)) return { type: 'strengths' }
+  if (CONVO.workStyle.test(norm)) return { type: 'workStyle' }
 
   const projects = findProjectMentions(norm)
   if (projects.length) return { type: 'projectDetail', projects }

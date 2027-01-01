@@ -92,7 +92,7 @@ const experiences = [
     tags: ['Go', 'Gin', 'GORM', 'PostgreSQL', 'JWT', 'FHIR', 'Swagger'],
   },
   {
-    period: { id: 'Agustus 2025 — September 2025', en: 'Aug 2025 – Sep 2025', ja: '2025年8月〜2025年9月' },
+    period: { id: 'Juli 2025 — September 2025', en: 'Jul 2025 – Sep 2025', ja: '2025年7月〜2025年9月' },
     role: 'Mobile Developer',
     company: {
       id: 'Solo Project — JEC Eye Hospitals & Clinics',
@@ -195,7 +195,7 @@ const experiences = [
   },
   {
     period: { id: 'Oktober 2022 — Mei 2023', en: 'Oct 2022 – May 2023', ja: '2022年10月〜2023年5月' },
-    role: 'Vice Human Capital and Governance',
+    role: 'Deputy Human Capital and Governance',
     company: {
       id: 'Himpunan Mahasiswa Bisnis Digital (HIMABIG)',
       en: 'Digital Business Student Association (HIMABIG)',

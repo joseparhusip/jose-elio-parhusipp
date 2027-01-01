@@ -684,6 +684,55 @@ async function answerConversation(intent, body) {
     return true
   }
 
+  if (intent.type === 'campusLife') {
+    await botSay(
+      t({
+        id: 'Selama kuliah Jose aktif di beberapa kegiatan: ikut lomba <strong>P2MW</strong> (Kampus Merdeka) sebagai <em>System Analyst</em>, jadi <em>Deputy Human Capital and Governance</em> di Himpunan Mahasiswa Bisnis Digital (<strong>HIMABIG</strong>), dan gabung tim musik ibadah <strong>PMK</strong> ULBI sebagai pianis sekaligus pemain bass. Foto-fotonya ada di bagian <strong>Campus Life</strong> di halaman ini.',
+        en: 'During his studies Jose stayed active beyond class: he joined the <strong>P2MW</strong> student entrepreneurship program (Kampus Merdeka) as a <em>System Analyst</em>, served as <em>Deputy Human Capital and Governance</em> at the Digital Business Student Association (<strong>HIMABIG</strong>), and played in the worship music team at <strong>PMK</strong> ULBI as pianist and bassist. You can see the photos in the <strong>Campus Life</strong> section on this page.',
+        ja: '大学時代、Joseは授業以外でも活動的でした。<em>System Analyst</em>として学生起業支援プログラム<strong>P2MW</strong>（Kampus Merdeka）に参加し、デジタルビジネス学生団体<strong>HIMABIG</strong>では<em>Deputy Human Capital and Governance</em>を務め、<strong>PMK</strong> ULBIの礼拝音楽チームでピアノとベースを担当しました。写真はこのページの<strong>Campus Life</strong>セクションでご覧いただけます。',
+      }),
+      550,
+    )
+    return false
+  }
+
+  if (intent.type === 'joseHobby') {
+    await botSay(
+      t({
+        id: 'Di luar koding, Jose suka musik. Dia bagian dari tim musik ibadah di <strong>PMK</strong> kampus (ULBI), main sebagai pianis sekaligus pemain bass. Cerita lengkap soal kegiatan kampusnya ada di bagian <strong>Campus Life</strong> di halaman ini.',
+        en: 'Outside of coding, Jose is into music. He plays in the worship music team at his campus Christian fellowship (<strong>PMK</strong> ULBI), as both pianist and bassist. There is more about his campus activities in the <strong>Campus Life</strong> section on this page.',
+        ja: 'コーディング以外では、Joseは音楽が好きです。キャンパスのキリスト教フェローシップ（<strong>PMK</strong> ULBI）の礼拝音楽チームで、ピアノとベースの両方を担当しています。学生時代の活動については、このページの<strong>Campus Life</strong>セクションで詳しくご覧いただけます。',
+      }),
+      500,
+    )
+    return false
+  }
+
+  if (intent.type === 'strengths') {
+    await botSay(
+      t({
+        id: 'Beberapa nilai lebih Jose: dia terbiasa bangun aplikasi <em>end-to-end</em> (dari <em>frontend</em>, <em>backend</em>, sampai basis data) untuk web dan mobile; punya pola pikir analitis dari peran <em>System Analyst</em> (ERD, UML, flowchart); dan nyaman kerja lintas peran dalam tim. Contoh nyatanya, dia membangun 44 <em>endpoint</em> REST API untuk <em>backend</em> MedCredix pakai Go.',
+        en: 'A few things that set Jose apart: he is comfortable building applications <em>end-to-end</em> (frontend, backend, and database) for both web and mobile; he has an analytical eye from his <em>System Analyst</em> work (ERD, UML, flowcharts); and he works well across roles in a team. As a concrete example, he built 44 REST API endpoints for the MedCredix backend in Go.',
+        ja: 'Joseの強みをいくつか挙げると、Webとモバイルの両方でアプリを<em>エンドツーエンド</em>（フロントエンド・バックエンド・データベース）で構築できること、<em>System Analyst</em>としての経験による分析的な視点（ERD・UML・フローチャート）、そしてチーム内で複数の役割をこなせることです。具体例として、MedCredixのバックエンドでGoを使い44本のREST APIエンドポイントを構築しました。',
+      }),
+      600,
+    )
+    return false
+  }
+
+  if (intent.type === 'workStyle') {
+    await botSay(
+      t({
+        id: `Jose terbiasa kerja <em>end-to-end</em> dan lintas peran dalam tim, mulai dari riset kebutuhan, pemodelan sistem (ERD/UML), sampai bangun <em>frontend</em> dan <em>backend</em>. Dia sudah pernah kerja kontrak, proyek tim, maupun solo (PT Pos Indonesia, JEC, PT SPKD). Untuk detail pengaturan kerjanya, paling enak dibahas langsung sama Jose. Mau aku bantu sampein pesan kamu ke dia${name}?`,
+        en: `Jose is used to working <em>end-to-end</em> and across roles in a team, from researching requirements and modelling systems (ERD/UML) to building the frontend and backend. He has worked on contract, team, and solo projects (PT Pos Indonesia, JEC, PT SPKD). The details of a working arrangement are best discussed with Jose directly. Would you like me to pass your message on to him${name}?`,
+        ja: `${nj}Joseは、要件のリサーチやシステム設計（ERD/UML）からフロントエンド・バックエンドの構築まで、チーム内で複数の役割を<em>エンドツーエンド</em>でこなすことに慣れています。契約・チーム・ソロのいずれのプロジェクト経験もあります（PT Pos Indonesia、JEC、PT SPKD）。働き方の詳細はJoseと直接ご相談いただくのが一番です。メッセージをお届けしましょうか？`,
+      }),
+      600,
+    )
+    pendingOffer.value = { type: 'contact' }
+    return true
+  }
+
   if (intent.type === 'social') {
     await botSay(
       [
@@ -951,16 +1000,19 @@ async function answerConversation(intent, body) {
           `Wah, soal ${intent.topic} aku nggak bisa bantu jawab. Aku khusus ngobrolin Jose: profil, pengalaman, proyek, dan cara menghubungi dia.`,
           `Hmm, ${intent.topic} itu di luar yang aku tahu, hehe. Tapi kalau mau tahu soal Jose, tanya aja.`,
           `Maaf, untuk urusan ${intent.topic} aku bukan ahlinya. Aku cuma asisten portofolio Jose.`,
+          `Jose lagi nggak di sini buat bahas ${intent.topic}, tapi tenang, aku asistennya dan siap bantu soal dia: profil, pengalaman, proyek, sampai kegiatan kampus.`,
         ],
         en: [
           `Sorry, I can't help with questions about ${intent.topic}. I'm here to talk about Jose: his profile, experience, projects, and how to contact him.`,
           `Hmm, ${intent.topic} is outside what I know. But if you'd like to know about Jose, just ask.`,
           `Sorry, ${intent.topic} isn't my area. I'm only the assistant for Jose's portfolio.`,
+          `Jose isn't here to chat about ${intent.topic}, but don't worry, I'm his assistant and happy to help with anything about him: his profile, experience, projects, or campus life.`,
         ],
         ja: [
           `申し訳ありませんが、${intent.topic}についてのご質問にはお答えできません。私がお話しできるのは、Joseのプロフィール・経歴・プロジェクト・連絡方法についてです。`,
           `うーん、${intent.topic}は私の専門外です。でも、Joseについてならお気軽にどうぞ。`,
           `すみません、${intent.topic}は私の担当外です。私はJoseのポートフォリオ専用のアシスタントなんです。`,
+          `${intent.topic}について今Joseは直接お答えできませんが、ご安心ください。私は彼のアシスタントです。プロフィール・経歴・プロジェクト・学生時代の活動など、Joseのことなら何でもどうぞ。`,
         ],
       }),
       500,
@@ -1673,16 +1725,19 @@ async function processMessage(text) {
               'Hmm, yang itu aku belum bisa jawab. Aku paling nyambung kalau ditanya soal Jose.',
               'Maaf, aku belum nangkep maksudnya. Coba tanya dengan kalimat lain, atau pilih topik di bawah ya.',
               'Wah, itu di luar yang aku tahu. Tapi soal Jose, aku siap cerita!',
+              'Jose lagi nggak di sini buat jawab itu, tapi aku asistennya. Yang itu belum bisa aku jawab, tapi soal Jose aku siap cerita.',
             ],
             en: [
               "Hmm, I can't answer that one yet. I'm most helpful with questions about Jose.",
               "Sorry, I didn't quite catch that. Try asking in a different way, or pick a topic below.",
               "That's outside what I know. But I'm happy to tell you about Jose!",
+              "Jose isn't here to answer that one, but I'm his assistant. I can't cover that, yet I'm glad to tell you anything about Jose.",
             ],
             ja: [
               'うーん、その質問にはまだお答えできません。Joseについてのご質問なら、お役に立てると思います。',
               'すみません、うまく理解できませんでした。別の言い方で聞いていただくか、下のトピックから選んでください。',
               'それは私の知識の範囲外です。でも、Joseについてなら喜んでお話しします！',
+              'そのご質問にはJose本人は今お答えできませんが、私は彼のアシスタントです。その話題はお答えできませんが、Joseについてなら喜んでお話しします。',
             ],
           }),
       400,
